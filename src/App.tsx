@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowRight, BookOpen, GraduationCap, Search, Globe2, Bookmark,
+  ArrowRight, BookOpen, GraduationCap, Search, Bookmark,
   ChartNoAxesCombined, ShieldCheck, Clock3, CheckCircle2, Circle,
   Play, Plus, Library, Target, ExternalLink, Filter, X
 } from "lucide-react";
@@ -200,7 +200,7 @@ function App() {
                   Course details are linked to official providers. Unknown academic credits are never assumed.
                 </p>
                 <div className="mt-5 border-t border-[#E9E7E0] pt-4 text-[10px] text-[#9299A2]">
-                  {courses.length} initial listings · More being researched
+                  {courses.length} initial listings В· More being researched
                 </div>
               </div>
             </section>
@@ -348,7 +348,7 @@ function App() {
                     return <article key={course.id} className="border border-[#E2E0D8] bg-white p-6 md:p-7">
                       <div className="flex flex-col justify-between gap-5 md:flex-row md:items-start">
                         <div className="max-w-2xl">
-                          <div className="text-[10px] font-semibold text-[#77808C]">{course.provider} · {course.subject}</div>
+                          <div className="text-[10px] font-semibold text-[#77808C]">{course.provider} В· {course.subject}</div>
                           <h3 className="mt-2 text-xl font-semibold tracking-tight">{course.title}</h3>
                           <div className="mt-3 flex items-center gap-2 text-[10px] text-[#77808C]">
                             {record.status === "completed" ? <CheckCircle2 size={14} className="text-[#38699F]"/> : record.status === "in-progress" ? <Play size={13} className="text-[#38699F]"/> : <Circle size={13}/>}
@@ -402,7 +402,7 @@ function App() {
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 px-6 py-8 text-[10px] text-[#818995] md:flex-row md:px-12">
           <span className="font-bold text-[#1D3049]">mega course path.</span>
           <span>Learn without limits.</span>
-          <span>Independent educational discovery project · 2026</span>
+          <span>Independent educational discovery project В· 2026</span>
         </div>
       </footer>
     </div>
