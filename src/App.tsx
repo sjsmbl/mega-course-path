@@ -239,6 +239,146 @@ const courses: Course[] = [
     hours: 0,
     verified: true
   },
+  {
+    id: "aero-badge-airfoil",
+    title: "Flow over an Airfoil",
+    provider: "Cornell University / Ansys",
+    subject: "Science & Engineering",
+    level: "Intermediate",
+    description: "Learn CFD simulation of airflow around an aircraft wing and estimate lift and drag.",
+    url: "https://innovationspace.ansys.com/product/flow-over-an-airfoil/",
+    cost: "Free",
+    certificate: "Free Credly digital completion badge",
+    ects: 0,
+    hours: 5,
+    verified: true
+  },
+  {
+    id: "aero-badge-elasticity",
+    title: "Aero Elasticity and Aircraft Design",
+    provider: "IIT Kanpur / Ansys",
+    subject: "Science & Engineering",
+    level: "Intermediate",
+    description: "Study wing deformation, aeroelasticity and their effects on aircraft design.",
+    url: "https://innovationspace.ansys.com/product/aero-elasticity-and-aircraft-design/",
+    cost: "Free",
+    certificate: "Free Credly digital completion badge",
+    ects: 0,
+    hours: 6,
+    verified: true
+  },
+  {
+    id: "aero-badge-flutter",
+    title: "Understanding Circulation and Flutter Analysis",
+    provider: "IIT Kanpur / Ansys",
+    subject: "Science & Engineering",
+    level: "Intermediate",
+    description: "Explore aerodynamic circulation, wing flutter, damping and aircraft stability.",
+    url: "https://innovationspace.ansys.com/product/understanding-circulation-and-flutter-analysis/",
+    cost: "Free",
+    certificate: "Free Credly digital completion badge",
+    ects: 0,
+    hours: 5,
+    verified: true
+  },
+  {
+    id: "aero-badge-supersonic",
+    title: "Supersonic, Subsonic and Two Dimensional Flows",
+    provider: "IIT Kanpur / Ansys",
+    subject: "Science & Engineering",
+    level: "Advanced",
+    description: "Study compressible flow, Mach cones, aerofoil pressure and supersonic aerodynamics.",
+    url: "https://innovationspace.ansys.com/product/supersonic-subsonic-and-two-dimensional-flows/",
+    cost: "Free",
+    certificate: "Free Credly digital completion badge",
+    ects: 0,
+    hours: 6,
+    verified: true
+  },
+  {
+    id: "aero-badge-aerodynamics",
+    title: "Aerodynamics Theory and Applications",
+    provider: "IIT Kharagpur / Ansys",
+    subject: "Science & Engineering",
+    level: "Intermediate",
+    description: "Learn aerodynamic forces, lift, drag, wind tunnels and aircraft airflow.",
+    url: "https://innovationspace.ansys.com/product/aerodynamics-theory-and-applications/",
+    cost: "Free",
+    certificate: "Free Credly digital completion badge; availability to confirm",
+    ects: 0,
+    hours: 4,
+    verified: true
+  },
+  {
+    id: "aero-badge-fluids",
+    title: "What Are Fluids?",
+    provider: "Ansys",
+    subject: "Science & Engineering",
+    level: "Beginner",
+    description: "Understand fluid properties and fundamental fluid-flow concepts used in engineering.",
+    url: "https://innovationspace.ansys.com/product/what-are-fluids/",
+    cost: "Free",
+    certificate: "Free Credly digital completion badge",
+    ects: 0,
+    hours: 5,
+    verified: true
+  },
+  {
+    id: "aero-badge-kinematics",
+    title: "Fluid Kinematics",
+    provider: "Ansys",
+    subject: "Science & Engineering",
+    level: "Beginner",
+    description: "Study fluid motion, flow visualization and the principles behind moving air.",
+    url: "https://innovationspace.ansys.com/product/kinematika-fluida/",
+    cost: "Free",
+    certificate: "Free Credly digital completion badge",
+    ects: 0,
+    hours: 4,
+    verified: true
+  },
+  {
+    id: "aero-badge-stress",
+    title: "Stress Analysis in Solid Mechanics",
+    provider: "Ansys",
+    subject: "Science & Engineering",
+    level: "Beginner",
+    description: "Learn stress, strain and structural simulation under external loads.",
+    url: "https://innovationspace.ansys.com/product/stress-analysis-in-solid-mechanics/",
+    cost: "Free",
+    certificate: "Free Credly digital completion badge",
+    ects: 0,
+    hours: 3,
+    verified: true
+  },
+  {
+    id: "aero-badge-structural-dynamics",
+    title: "Structural Dynamics Principles and Applications",
+    provider: "IIT Guwahati / Ansys",
+    subject: "Science & Engineering",
+    level: "Intermediate",
+    description: "Explore vibration, stiffness, damping and the dynamics of engineering structures.",
+    url: "https://innovationspace.ansys.com/product/structural-dynamics-principles-and-applications/",
+    cost: "Free",
+    certificate: "Free Credly digital completion badge",
+    ects: 0,
+    hours: 5,
+    verified: true
+  },
+  {
+    id: "aero-badge-cantilever",
+    title: "Point Loading of Cantilever Beam",
+    provider: "Cornell University / Ansys",
+    subject: "Science & Engineering",
+    level: "Intermediate",
+    description: "Learn structural analysis and simulation of beams under applied loads.",
+    url: "https://innovationspace.ansys.com/product/point-loading-of-cantilever-beam/",
+    cost: "Free",
+    certificate: "Free Credly digital completion badge",
+    ects: 0,
+    hours: 2,
+    verified: true
+  },
 
 ];
 
@@ -589,5 +729,6 @@ function App() {
 }
 
 export default App;
+
 
 
