@@ -98,7 +98,148 @@ const courses: Course[] = [
   { id: "anthropic-tool-use", title: "Tool use with the Messages API", provider: "Anthropic", subject: "AI Development", level: "Intermediate", description: "Learn how to connect Claude to external tools through the Messages API.", url: "https://academy.claude.com/courses/tool-use-with-the-messages-api", cost: "Free course access; API usage may incur charges", certificate: "Completion badge available", ects: null, hours: 1.5, verified: true },
   { id: "anthropic-evals", title: "Introduction to evals", provider: "Anthropic", subject: "AI Development", level: "Intermediate", description: "Understand evaluation fundamentals for testing and improving AI applications.", url: "https://academy.claude.com/courses/introduction-to-evals", cost: "Free", certificate: "Completion badge available", ects: null, hours: 1, verified: true },
   { id: "anthropic-bedrock", title: "Claude with Amazon Bedrock", provider: "Anthropic", subject: "AI Development", level: "Advanced", description: "Learn about building with Claude through Amazon Bedrock.", url: "https://academy.claude.com/courses/claude-with-amazon-bedrock", cost: "Free course access; cloud and API usage may incur charges", certificate: "Completion badge available", ects: null, hours: 8, verified: true },
-  { id: "anthropic-google-cloud", title: "Claude on Google Cloud", provider: "Anthropic", subject: "AI Development", level: "Advanced", description: "Learn about deploying and building with Claude on Google Cloud Vertex AI.", url: "https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai", cost: "Free course access; cloud and API usage may incur charges", certificate: "Completion badge available", ects: null, hours: 8.5, verified: true }
+  { id: "anthropic-google-cloud", title: "Claude on Google Cloud", provider: "Anthropic", subject: "AI Development", level: "Advanced", description: "Learn about deploying and building with Claude on Google Cloud Vertex AI.", url: "https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai", cost: "Free course access; cloud and API usage may incur charges", certificate: "Completion badge available", ects: null, hours: 8.5, verified: true },
+  {
+    id: "aero-tudelft-intro",
+    title: "Introduction to Aeronautical Engineering",
+    provider: "TU Delft",
+    subject: "Science & Engineering",
+    level: "Beginner",
+    description: "Learn the fundamentals of flight, aircraft design, aerodynamics, propulsion, stability and flight mechanics.",
+    url: "https://learningforlife.tudelft.nl/introduction-aeronautical-engineering/",
+    cost: "Free",
+    certificate: "Optional paid certificate",
+    ects: 0,
+    hours: 0,
+    verified: true
+  },
+  {
+    id: "aero-tudelft-structures",
+    title: "Introduction to Aerospace Structures and Materials",
+    provider: "TU Delft",
+    subject: "Science & Engineering",
+    level: "Intermediate",
+    description: "Explore aircraft and spacecraft structures, materials, manufacturing, loads, stresses and structural safety.",
+    url: "https://learningforlife.tudelft.nl/introduction-to-aerospace-structures-and-materials/",
+    cost: "Free",
+    certificate: "Optional paid certificate",
+    ects: 0,
+    hours: 0,
+    verified: true
+  },
+  {
+    id: "aero-mit-design",
+    title: "Introduction to Aerospace Engineering and Design",
+    provider: "MIT",
+    subject: "Science & Engineering",
+    level: "Undergraduate",
+    description: "An introduction to aerospace engineering concepts and the design of aerospace vehicles.",
+    url: "https://learn.mit.edu/search?resource=5118&resource_title=introduction-to-aerospace-engineering-and-design",
+    cost: "Free",
+    certificate: "No certificate listed",
+    ects: 0,
+    hours: 0,
+    verified: true
+  },
+  {
+    id: "aero-mit-astronautics",
+    title: "Introduction to Aerospace Engineering: Astronautics and Human Spaceflight",
+    provider: "MIT",
+    subject: "Science & Engineering",
+    level: "Undergraduate",
+    description: "Explore astronautics, human spaceflight and the engineering principles behind space missions.",
+    url: "https://learn.mit.edu/search?resource=2766&resource_title=introduction-to-aerospace-engineering-astronautics-and",
+    cost: "Free",
+    certificate: "No certificate listed",
+    ects: 0,
+    hours: 0,
+    verified: true
+  },
+  {
+    id: "aero-mit-propulsion",
+    title: "Introduction to Propulsion Systems",
+    provider: "MIT",
+    subject: "Science & Engineering",
+    level: "Undergraduate",
+    description: "Study aircraft and rocket propulsion systems, their performance, design constraints and engineering trade-offs.",
+    url: "https://learn.mit.edu/search?resource=5199&resource_title=introduction-to-propulsion-systems",
+    cost: "Free",
+    certificate: "No certificate listed",
+    ects: 0,
+    hours: 0,
+    verified: true
+  },
+  {
+    id: "aero-mit-rocket",
+    title: "Rocket Propulsion",
+    provider: "MIT",
+    subject: "Science & Engineering",
+    level: "Graduate",
+    description: "Study the engineering principles behind chemical rocket propulsion and launch systems.",
+    url: "https://learn.mit.edu/search?resource=4980&resource_title=rocket-propulsion",
+    cost: "Free",
+    certificate: "No certificate listed",
+    ects: 0,
+    hours: 0,
+    verified: true
+  },
+  {
+    id: "aero-mit-aerodynamics",
+    title: "Aerodynamics",
+    provider: "MIT",
+    subject: "Science & Engineering",
+    level: "Undergraduate",
+    description: "Explore aerodynamic principles and the physics of airflow around aircraft and other vehicles.",
+    url: "https://learn.mit.edu/search?resource=3511&resource_title=aerodynamics",
+    cost: "Free",
+    certificate: "No certificate listed",
+    ects: 0,
+    hours: 0,
+    verified: true
+  },
+  {
+    id: "aero-mit-satellite",
+    title: "Satellite Engineering",
+    provider: "MIT",
+    subject: "Science & Engineering",
+    level: "Graduate",
+    description: "Learn about spacecraft subsystems, satellite design, communications, power, control and orbital environments.",
+    url: "https://learn.mit.edu/search?resource=4832&resource_title=satellite-engineering",
+    cost: "Free",
+    certificate: "No certificate listed",
+    ects: 0,
+    hours: 0,
+    verified: true
+  },
+  {
+    id: "aero-mit-materials",
+    title: "Unified Engineering: Materials and Structures",
+    provider: "MIT",
+    subject: "Science & Engineering",
+    level: "Undergraduate",
+    description: "Study engineering materials and structural principles used in aerospace applications.",
+    url: "https://learn.mit.edu/search?resource=3585&resource_title=unified-engineering-materials-and-structures",
+    cost: "Free",
+    certificate: "No certificate listed",
+    ects: 0,
+    hours: 0,
+    verified: true
+  },
+  {
+    id: "aero-mit-unified",
+    title: "Unified Engineering I, II, III, & IV",
+    provider: "MIT",
+    subject: "Science & Engineering",
+    level: "Undergraduate",
+    description: "A broad engineering foundation covering core principles relevant to aeronautics and astronautics.",
+    url: "https://learn.mit.edu/search?resource=5733&resource_title=unified-engineering-i-ii-iii-iv",
+    cost: "Free",
+    certificate: "No certificate listed",
+    ects: 0,
+    hours: 0,
+    verified: true
+  },
+
 ];
 
 const completedAnthropic: Record<string, LearningRecord> = {
@@ -448,4 +589,5 @@ function App() {
 }
 
 export default App;
+
 
