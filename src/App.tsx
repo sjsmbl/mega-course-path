@@ -68,9 +68,44 @@ const courses: Course[] = [
     ects: null,
     hours: 6,
     verified: true
-  }
+  },
+  { id: "anthropic-claude-101", title: "Claude 101", provider: "Anthropic", subject: "AI & Technology", level: "Beginner", description: "Learn everyday Claude use, effective prompting, projects, artifacts, skills and connected tools.", url: "https://academy.claude.com/courses/claude-101", cost: "Free course access", certificate: "Completion badge available", ects: null, hours: 2.5, verified: true },
+  { id: "anthropic-claude-code-101", title: "Claude Code 101", provider: "Anthropic", subject: "AI & Technology", level: "Beginner", description: "Learn AI coding-agent concepts, Claude Code workflows, project context, subagents and MCP.", url: "https://academy.claude.com/courses/claude-code-101", cost: "Free course access; some usage may require a paid plan or API key", certificate: "Completion badge available", ects: null, hours: 1.5, verified: true },
+  { id: "anthropic-cowork", title: "Introduction to Claude Cowork", provider: "Anthropic", subject: "AI & Technology", level: "Beginner", description: "Learn to delegate multi-step work, manage projects, use plugins and review AI-produced work.", url: "https://academy.claude.com/courses/introduction-to-claude-cowork", cost: "Paid Claude plan required", certificate: "Completion badge available", ects: null, hours: 2.5, verified: true },
+  { id: "anthropic-claude-tag", title: "Introduction to Claude Tag", provider: "Anthropic", subject: "AI & Technology", level: "Beginner", description: "Explore Claude Tag and its collaborative workflows for teams.", url: "https://academy.claude.com/courses/introduction-to-claude-tag", cost: "Requires access to Claude Tag in a team workspace", certificate: "Completion badge available", ects: null, hours: 2.5, verified: true },
+  { id: "anthropic-platform-101", title: "Claude Platform 101", provider: "Anthropic", subject: "AI Development", level: "Beginner", description: "Get started with the Claude platform and understand its core developer capabilities.", url: "https://academy.claude.com/courses/claude-platform-101", cost: "Free course access; API usage may incur charges", certificate: "Completion badge available", ects: null, hours: 1.5, verified: true },
+  { id: "anthropic-code-action", title: "Claude Code in Action", provider: "Anthropic", subject: "AI Development", level: "Intermediate", description: "Apply Claude Code to practical software-development workflows.", url: "https://academy.claude.com/courses/claude-code-in-action", cost: "Free course access; tool usage may require a paid plan or API key", certificate: "Completion badge available", ects: null, hours: 1, verified: true },
+  { id: "anthropic-mcp-intro", title: "Introduction to Model Context Protocol", provider: "Anthropic", subject: "AI Development", level: "Beginner", description: "Understand MCP and how it connects AI applications with external tools and data.", url: "https://academy.claude.com/courses/introduction-to-model-context-protocol", cost: "Free", certificate: "Completion badge available", ects: null, hours: 1, verified: true },
+  { id: "anthropic-mcp-advanced", title: "Model Context Protocol: Advanced topics", provider: "Anthropic", subject: "AI Development", level: "Advanced", description: "Explore advanced concepts and implementation patterns for the Model Context Protocol.", url: "https://academy.claude.com/courses/model-context-protocol-advanced-topics", cost: "Free", certificate: "Completion badge available", ects: null, hours: 1.5, verified: true },
+  { id: "anthropic-subagents", title: "Introduction to subagents", provider: "Anthropic", subject: "AI Development", level: "Intermediate", description: "Learn how specialized subagents can divide work and support agentic workflows.", url: "https://academy.claude.com/courses/introduction-to-subagents", cost: "Free", certificate: "No completion badge listed", ects: null, hours: 0.75, verified: true },
+  { id: "anthropic-agent-skills", title: "Introduction to agent skills", provider: "Anthropic", subject: "AI Development", level: "Beginner", description: "Learn the foundations of reusable skills that extend AI agent capabilities.", url: "https://academy.claude.com/courses/introduction-to-agent-skills", cost: "Free", certificate: "No completion badge listed", ects: null, hours: 1, verified: true },
+  { id: "anthropic-sdlc", title: "The AI-native SDLC playbook", provider: "Anthropic", subject: "AI Development", level: "Intermediate", description: "Explore how AI can support the software development lifecycle.", url: "https://academy.claude.com/courses/ai-native-sdlc-playbook", cost: "Free", certificate: "No completion badge listed", ects: null, hours: 1.5, verified: true },
+  { id: "anthropic-enterprise", title: "Deploying Claude Enterprise with confidence", provider: "Anthropic", subject: "Business & Economics", level: "Advanced", description: "Understand key decisions involved in planning and deploying Claude Enterprise.", url: "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence", cost: "Free course access; enterprise features require organizational access", certificate: "Completion badge available", ects: null, hours: 2.5, verified: true },
+  { id: "anthropic-ai-fluency-framework", title: "AI Fluency: Framework and foundations", provider: "Anthropic", subject: "AI & Technology", level: "Beginner", description: "Build a foundation for understanding, evaluating and collaborating with AI systems.", url: "https://academy.claude.com/courses/ai-fluency-framework-foundations", cost: "Free", certificate: "Completion badge available", ects: null, hours: 4, verified: true },
+  { id: "anthropic-ai-capabilities", title: "AI capabilities and limitations", provider: "Anthropic", subject: "AI & Technology", level: "Beginner", description: "Understand what AI systems can do, where they struggle and how to use them responsibly.", url: "https://academy.claude.com/courses/ai-capabilities-and-limitations", cost: "Free", certificate: "Completion badge available", ects: null, hours: 3.5, verified: true },
+  { id: "anthropic-human-agent", title: "Building effective human-agent teams (beta)", provider: "Anthropic", subject: "AI & Technology", level: "Intermediate", description: "Explore effective collaboration between people and AI agents.", url: "https://academy.claude.com/courses/building-effective-human-agent-teams", cost: "Free; beta course", certificate: "Completion badge available", ects: null, hours: 0.75, verified: true },
+  { id: "anthropic-scientists", title: "AI Fluency for Scientists (beta)", provider: "Anthropic", subject: "Science & Engineering", level: "Intermediate", description: "Explore AI fluency concepts and workflows for scientific work.", url: "https://academy.claude.com/courses/ai-fluency-for-scientists", cost: "Free; beta course", certificate: "No completion badge listed", ects: null, hours: 3, verified: true },
+  { id: "anthropic-builders", title: "AI Fluency for builders", provider: "Anthropic", subject: "AI Development", level: "Beginner", description: "Apply AI fluency principles to building products and technical projects.", url: "https://academy.claude.com/courses/ai-fluency-for-builders", cost: "Free", certificate: "Completion badge subject to course requirements", ects: null, hours: null, verified: true },
+  { id: "anthropic-creative", title: "AI Fluency for creative work", provider: "Anthropic", subject: "AI & Technology", level: "Beginner", description: "Explore ways to use AI thoughtfully in creative workflows.", url: "https://academy.claude.com/courses/ai-fluency-for-creative-work", cost: "Free", certificate: "Completion badge subject to course requirements", ects: null, hours: null, verified: true },
+  { id: "anthropic-educators", title: "AI Fluency for educators", provider: "Anthropic", subject: "Education", level: "Beginner", description: "Explore AI fluency and practical applications in education.", url: "https://academy.claude.com/courses/ai-fluency-for-educators", cost: "Free", certificate: "Completion badge subject to course requirements", ects: null, hours: null, verified: true },
+  { id: "anthropic-k12", title: "AI Fluency for pK12 educators", provider: "Anthropic", subject: "Education", level: "Beginner", description: "Learn about AI fluency for primary and secondary education contexts.", url: "https://academy.claude.com/courses/ai-fluency-for-k-12-educators", cost: "Free", certificate: "Completion badge subject to course requirements", ects: null, hours: null, verified: true },
+  { id: "anthropic-trainer", title: "AI Fluency for pK-12 Train the Trainer", provider: "Anthropic", subject: "Education", level: "Intermediate", description: "Explore how to support others teaching AI fluency in pK12 settings.", url: "https://academy.claude.com/courses/ai-fluency-for-pk-12-train-the-trainer", cost: "Free", certificate: "No completion badge listed", ects: null, hours: null, verified: true },
+  { id: "anthropic-teaching", title: "Teaching AI Fluency", provider: "Anthropic", subject: "Education", level: "Intermediate", description: "Learn approaches for teaching and facilitating AI fluency.", url: "https://academy.claude.com/courses/teaching-ai-fluency", cost: "Free", certificate: "Completion badge subject to course requirements", ects: null, hours: null, verified: true },
+  { id: "anthropic-nonprofits", title: "AI Fluency for nonprofits", provider: "Anthropic", subject: "Business & Economics", level: "Beginner", description: "Explore practical AI fluency applications for nonprofit organizations.", url: "https://academy.claude.com/courses/ai-fluency-for-nonprofits", cost: "Free", certificate: "Completion badge subject to course requirements", ects: null, hours: null, verified: true },
+  { id: "anthropic-small-business", title: "AI Fluency for small businesses", provider: "Anthropic", subject: "Business & Economics", level: "Beginner", description: "Explore how small businesses can use AI effectively and responsibly.", url: "https://academy.claude.com/courses/ai-fluency-for-small-businesses", cost: "Free", certificate: "Completion badge subject to course requirements", ects: null, hours: null, verified: true },
+  { id: "anthropic-ai-fluency-students", title: "AI Fluency for students", provider: "Anthropic", subject: "Education", level: "Beginner", description: "Learn how students can work effectively and responsibly with AI.", url: "https://academy.claude.com/courses/ai-fluency-for-students", cost: "Free", certificate: "Completion badge subject to course requirements", ects: null, hours: null, verified: true },
+  { id: "anthropic-api", title: "Building with the Claude API", provider: "Anthropic", subject: "AI Development", level: "Intermediate", description: "Learn how to build applications using the Claude API, from fundamentals to more advanced workflows.", url: "https://academy.claude.com/courses/building-with-the-claude-api", cost: "Free course access; API usage may incur charges", certificate: "Completion badge available", ects: null, hours: 9, verified: true },
+  { id: "anthropic-tool-use", title: "Tool use with the Messages API", provider: "Anthropic", subject: "AI Development", level: "Intermediate", description: "Learn how to connect Claude to external tools through the Messages API.", url: "https://academy.claude.com/courses/tool-use-with-the-messages-api", cost: "Free course access; API usage may incur charges", certificate: "Completion badge available", ects: null, hours: 1.5, verified: true },
+  { id: "anthropic-evals", title: "Introduction to evals", provider: "Anthropic", subject: "AI Development", level: "Intermediate", description: "Understand evaluation fundamentals for testing and improving AI applications.", url: "https://academy.claude.com/courses/introduction-to-evals", cost: "Free", certificate: "Completion badge available", ects: null, hours: 1, verified: true },
+  { id: "anthropic-bedrock", title: "Claude with Amazon Bedrock", provider: "Anthropic", subject: "AI Development", level: "Advanced", description: "Learn about building with Claude through Amazon Bedrock.", url: "https://academy.claude.com/courses/claude-with-amazon-bedrock", cost: "Free course access; cloud and API usage may incur charges", certificate: "Completion badge available", ects: null, hours: 8, verified: true },
+  { id: "anthropic-google-cloud", title: "Claude on Google Cloud", provider: "Anthropic", subject: "AI Development", level: "Advanced", description: "Learn about deploying and building with Claude on Google Cloud Vertex AI.", url: "https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai", cost: "Free course access; cloud and API usage may incur charges", certificate: "Completion badge available", ects: null, hours: 8.5, verified: true }
 ];
 
+const completedAnthropic: Record<string, LearningRecord> = {
+  "anthropic-claude-101": { status: "completed", progress: 100, hours: 0 },
+  "anthropic-ai-fluency-framework": { status: "completed", progress: 100, hours: 0 },
+  "anthropic-ai-fluency-students": { status: "completed", progress: 100, hours: 0 }
+};
 const emptyRecord: LearningRecord = {
   status: "planned",
   progress: 0,
@@ -81,8 +116,8 @@ function App() {
   const [page, setPage] = useState<"discover" | "learning">("discover");
   const [search, setSearch] = useState("");
   const [subject, setSubject] = useState("All subjects");
-  const [saved, setSaved] = useState<string[]>([]);
-  const [records, setRecords] = useState<Record<string, LearningRecord>>({});
+  const [saved, setSaved] = useState<string[]>(Object.keys(completedAnthropic));
+  const [records, setRecords] = useState<Record<string, LearningRecord>>(completedAnthropic);
   const [showSavedOnly, setShowSavedOnly] = useState(false);
 
   useEffect(() => {
@@ -90,8 +125,8 @@ function App() {
       const stored = localStorage.getItem("mcp-learning-v1");
       if (stored) {
         const parsed = JSON.parse(stored);
-        setSaved(parsed.saved ?? []);
-        setRecords(parsed.records ?? {});
+        setSaved([...new Set([...(parsed.saved ?? []), ...Object.keys(completedAnthropic)])]);
+        setRecords({ ...(parsed.records ?? {}), ...completedAnthropic });
       }
     } catch {
       console.warn("Could not load saved learning data.");
@@ -200,7 +235,7 @@ function App() {
                   Course details are linked to official providers. Unknown academic credits are never assumed.
                 </p>
                 <div className="mt-5 border-t border-[#E9E7E0] pt-4 text-[10px] text-[#9299A2]">
-                  {courses.length} initial listings В· More being researched
+                  {courses.length} courses in the catalogue
                 </div>
               </div>
             </section>
@@ -231,6 +266,9 @@ function App() {
                     <option>Computer Science</option>
                     <option>Mathematics</option>
                     <option>Science & Engineering</option>
+                    <option>AI & Technology</option>
+                    <option>AI Development</option>
+                    <option>Education</option>
                   </select>
                 </div>
               </div>
@@ -410,3 +448,4 @@ function App() {
 }
 
 export default App;
+
