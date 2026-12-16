@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight, BookOpen, GraduationCap, Search, Bookmark,
   ChartNoAxesCombined, ShieldCheck, Clock3, CheckCircle2, Circle,
