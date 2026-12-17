@@ -2,90 +2,128 @@
 
 :root {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color: #17243a;
-  background: #f4f7fb;
+  color: #18263b;
+  background: #f4f6f9;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
+  background: #f4f6f9;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #f4f7fb;
+  background: #f4f6f9;
 }
 
-#root {
-  min-height: 100vh;
-}
+#root { min-height: 100vh; }
 
 #root > div.min-h-screen {
-  background: #f4f7fb !important;
-  color: #17243a;
+  background: #f4f6f9 !important;
+  color: #18263b;
 }
 
 /* Navigation */
 header {
   background: rgba(255,255,255,.94) !important;
-  border-color: #e5eaf1 !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  border-color: #e4e9f0 !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+header nav {
+  min-height: 72px;
 }
 
 header button {
   transition: color .2s ease, background .2s ease, transform .2s ease;
 }
 
-header button:active {
-  transform: scale(.97);
-}
-
-/* Page layout */
+/* Main layout */
 main {
-  animation: page-enter .45s ease both;
+  animation: mcp-enter .4s ease both;
 }
 
-@keyframes page-enter {
-  from { opacity: 0; transform: translateY(7px); }
+@keyframes mcp-enter {
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Hero typography */
-main h1 {
-  color: #14243b;
-  letter-spacing: -.055em;
+/* Hero */
+main > section:first-child {
+  gap: clamp(2rem, 5vw, 5rem) !important;
+  padding-top: 2rem;
+  padding-bottom: 3.5rem;
+  border-color: #e0e6ed !important;
 }
 
-main h1 span {
+main > section:first-child > div:first-child > div:first-child {
+  display: none;
+}
+
+main > section:first-child h1 {
+  max-width: 850px;
+  color: #15243a;
+  font-size: clamp(2.8rem, 6vw, 5.8rem);
+  line-height: .99;
+  letter-spacing: -.065em;
+  font-weight: 650;
+}
+
+main > section:first-child h1 span {
   color: #315f9c !important;
 }
 
-/* Course cards */
-main article {
+main > section:first-child > div:last-child {
   border: 1px solid #e1e7ef !important;
-  border-radius: 9px;
+  border-radius: 8px;
+  background: #fff !important;
+  padding: clamp(1.3rem, 3vw, 2rem);
+  box-shadow: 0 8px 30px rgba(20, 40, 65, .035);
+}
+
+/* Section hierarchy */
+main h2 {
+  color: #18263b;
+  letter-spacing: -.045em;
+}
+
+main h3 {
+  color: #18263b;
+  letter-spacing: -.035em;
+}
+
+/* Catalogue and learning cards */
+main article {
+  position: relative;
+  border: 1px solid #e1e7ef !important;
+  border-radius: 8px;
   background: #fff !important;
   box-shadow: 0 2px 8px rgba(24, 43, 69, .025);
-  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+  transform:
+    perspective(1000px)
+    rotateX(var(--mcp-tilt-y, 0deg))
+    rotateY(var(--mcp-tilt-x, 0deg));
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease,
+    transform .25s ease;
 }
 
 main article:hover {
-  border-color: #b7c9df !important;
-  box-shadow: 0 12px 30px rgba(24, 43, 69, .065);
-  transform: translateY(-2px);
+  border-color: #b9c9dc !important;
+  box-shadow: 0 14px 34px rgba(24, 43, 69, .075);
 }
 
-/* Buttons and links */
+/* Buttons */
 button {
   cursor: pointer;
   transition:
@@ -93,11 +131,12 @@ button {
     color .2s ease,
     border-color .2s ease,
     box-shadow .2s ease,
-    transform .18s ease;
+    transform .18s ease,
+    translate .18s ease;
 }
 
 button:active {
-  transform: scale(.975);
+  transform: scale(.97);
 }
 
 button:focus-visible,
@@ -105,44 +144,48 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 3px solid rgba(49, 95, 156, .3);
+  outline: 3px solid rgba(49, 95, 156, .28);
   outline-offset: 3px;
 }
 
-main a {
-  text-underline-offset: 4px;
+/* Save interaction */
+button[aria-label="Save course"] svg {
+  transition: transform .3s cubic-bezier(.2, 1.6, .4, 1);
 }
 
-/* Search and filters */
-input,
-select {
-  color: #17243a;
+button[aria-label="Save course"]:active svg {
+  transform: scale(.72) rotate(-14deg);
 }
 
-input::placeholder {
-  color: #9aa6b5;
-}
-
+/* Search */
 main input,
 main select {
+  color: #18263b;
   transition: border-color .2s ease, box-shadow .2s ease;
 }
 
-main input:focus,
-main select:focus {
-  border-color: #8da9cb;
-  box-shadow: 0 0 0 3px rgba(49, 95, 156, .08);
-  outline: none;
+main input::placeholder {
+  color: #9aa6b5;
 }
 
-/* Dashboard progress */
+main div:has(> input:focus) {
+  border-color: #8eabc9;
+  box-shadow: 0 0 0 3px rgba(49, 95, 156, .08);
+}
+
+/* Filter */
+main select {
+  border-radius: 5px;
+}
+
+/* Progress transitions */
 main [style*="width:"] {
-  transition: width .5s cubic-bezier(.2,.8,.2,1);
+  transition: width .55s cubic-bezier(.2, .8, .2, 1);
 }
 
 /* FAQ */
 details {
-  border-color: #e5eaf1 !important;
+  border-color: #e3e9f0 !important;
 }
 
 details summary {
@@ -150,7 +193,8 @@ details summary {
   transition: color .2s ease;
 }
 
-details summary:hover {
+details summary:hover,
+details[open] summary {
   color: #315f9c;
 }
 
@@ -158,31 +202,32 @@ details summary::-webkit-details-marker {
   display: none;
 }
 
-details[open] summary {
-  color: #315f9c;
-}
-
 /* Footer */
 footer {
-  border-color: #e5eaf1 !important;
+  border-color: #e3e9f0 !important;
 }
 
-/* Responsive refinements */
-@media (max-width: 640px) {
-  main {
-    padding-top: 2rem;
+/* Responsive */
+@media (max-width: 760px) {
+  main > section:first-child {
+    padding-top: 1rem;
+    padding-bottom: 2.5rem;
+  }
+
+  main > section:first-child h1 {
+    font-size: clamp(2.7rem, 12vw, 4.3rem);
+  }
+
+  header nav {
+    min-height: 64px;
   }
 
   main article {
-    border-radius: 8px;
-  }
-
-  main h1 {
-    letter-spacing: -.045em;
+    transform: none !important;
   }
 }
 
-/* Respect accessibility preferences */
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
