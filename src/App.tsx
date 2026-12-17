@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
+import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } from "firebase/auth";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { auth, db } from "./lib/firebase";
 import {
   ArrowRight, BookOpen, GraduationCap, Search, Bookmark,
   ChartNoAxesCombined, ShieldCheck, Clock3, CheckCircle2, Circle,
@@ -1058,6 +1061,14 @@ function App() {
   const [saved, setSaved] = useState<string[]>(Object.keys(completedAnthropic));
   const [records, setRecords] = useState<Record<string, LearningRecord>>(completedAnthropic);
   const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "register">("login");
+  const [authEmail, setAuthEmail] = useState("");
+  const [authPassword, setAuthPassword] = useState("");
+  const [authError, setAuthError] = useState("");
+  const [authBusy, setAuthBusy] = useState(false);
+  const [cloudReady, setCloudReady] = useState(false);
 
   useEffect(() => {
     try {
@@ -1075,6 +1086,106 @@ function App() {
   useEffect(() => {
     localStorage.setItem("mcp-learning-v1", JSON.stringify({ saved, records }));
   }, [saved, records]);
+
+  useEffect(() => onAuthStateChanged(auth, (nextUser) => {
+    setUser(nextUser);
+    setCloudReady(false);
+  }), []);
+
+  useEffect(() => {
+    if (!user) {
+      setCloudReady(false);
+      return;
+    }
+    let active = true;
+    const syncFromCloud = async () => {
+      try {
+        const userRef = doc(db, "users", user.uid);
+        const snapshot = await getDoc(userRef);
+        let local: { saved?: string[]; records?: Record<string, LearningRecord> } = {};
+        try {
+          local = JSON.parse(localStorage.getItem("mcp-learning-v1") || "{}");
+        } catch {
+          local = {};
+        }
+        const cloud = snapshot.exists() ? snapshot.data() : {};
+        const mergedSaved = [...new Set([
+          ...(local.saved ?? []),
+          ...saved,
+          ...((cloud.saved as string[] | undefined) ?? []),
+          ...Object.keys(completedAnthropic)
+        ])];
+        const mergedRecords = {
+          ...(local.records ?? {}),
+          ...records,
+          ...((cloud.records as Record<string, LearningRecord> | undefined) ?? {}),
+          ...completedAnthropic
+        };
+        if (!active) return;
+        setSaved(mergedSaved);
+        setRecords(mergedRecords);
+        await setDoc(userRef, {
+          saved: mergedSaved,
+          records: mergedRecords,
+          updatedAt: Date.now()
+        }, { merge: true });
+        if (active) setCloudReady(true);
+      } catch (error) {
+        console.error("Cloud sync failed:", error);
+        if (active) {
+          setAuthError("Cloud sync failed. Check your Firestore rules and connection.");
+          setCloudReady(true);
+        }
+      }
+    };
+    void syncFromCloud();
+    return () => { active = false; };
+  }, [user]);
+
+  useEffect(() => {
+    if (!user || !cloudReady) return;
+    void setDoc(doc(db, "users", user.uid), {
+      saved,
+      records,
+      updatedAt: Date.now()
+    }, { merge: true }).catch(error => {
+      console.error("Could not save learning data to Firestore:", error);
+      setAuthError("Your changes are saved on this device, but cloud sync failed.");
+    });
+  }, [user, cloudReady, saved, records]);
+
+  const handleAuth = async () => {
+    const email = authEmail.trim();
+    if (!email || authPassword.length < 6) {
+      setAuthError("Enter a valid email and a password with at least 6 characters.");
+      return;
+    }
+    setAuthBusy(true);
+    setAuthError("");
+    try {
+      if (authMode === "register") {
+        await createUserWithEmailAndPassword(auth, email, authPassword);
+      } else {
+        await signInWithEmailAndPassword(auth, email, authPassword);
+      }
+      setAuthPassword("");
+      setAuthOpen(false);
+    } catch (error) {
+      const code = (error as { code?: string }).code ?? "";
+      const messages: Record<string, string> = {
+        "auth/email-already-in-use": "An account with this email already exists. Try signing in.",
+        "auth/invalid-email": "That email address is not valid.",
+        "auth/weak-password": "Choose a stronger password with at least 6 characters.",
+        "auth/invalid-credential": "Email or password is incorrect.",
+        "auth/user-not-found": "No account was found. Try creating one.",
+        "auth/too-many-requests": "Too many attempts. Please wait a little and try again.",
+        "auth/operation-not-allowed": "Email/password sign-in is not enabled in Firebase Authentication."
+      };
+      setAuthError(messages[code] ?? "Could not authenticate. Check your Firebase Authentication settings.");
+    } finally {
+      setAuthBusy(false);
+    }
+  };
 
   const getRecord = (id: string) => records[id] ?? emptyRecord;
 
@@ -1146,9 +1257,36 @@ function App() {
               <ChartNoAxesCombined size={15} className="mr-2 inline"/> My Learning
               {learningCourses.length > 0 && <span className="ml-2 rounded-full bg-[#244D83] px-2 py-0.5 text-[9px] text-white">{learningCourses.length}</span>}
             </button>
+{user ? (
+              <div className="flex items-center gap-2 border-l border-[#E1DFD7] pl-3">
+                <span className="hidden max-w-[150px] truncate text-[10px] text-[#77808C] sm:block">{user.email}</span>
+                <button onClick={() => void signOut(auth)} className="px-3 py-3 text-[11px] font-semibold text-[#244D83] hover:bg-[#E8EDF3]">Sign out</button>
+              </div>
+            ) : (
+              <button onClick={() => { setAuthMode("login"); setAuthError(""); setAuthOpen(true); }} className="bg-[#244D83] px-4 py-3 text-[11px] font-semibold text-white hover:bg-[#18385F]">Sign in</button>
+            )}
           </div>
         </nav>
       </header>
+      {authOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#182438]/55 p-4" onMouseDown={e => { if (e.target === e.currentTarget) setAuthOpen(false); }}>
+          <form onSubmit={e => { e.preventDefault(); void handleAuth(); }} className="w-full max-w-md border border-[#E2E0D8] bg-white p-7 shadow-2xl md:p-9">
+            <div className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-[#38699F]">Mega Course Path account</div>
+            <h2 className="text-2xl font-semibold tracking-tight text-[#182438]">{authMode === "register" ? "Create your account." : "Welcome back."}</h2>
+            <p className="mt-2 text-xs leading-6 text-[#77808C]">Your saved courses and learning progress will sync across your devices.</p>
+            <label className="mt-6 block text-[11px] font-semibold text-[#536174]">Email address</label>
+            <input type="email" autoComplete="email" required value={authEmail} onChange={e => setAuthEmail(e.target.value)} className="mt-2 w-full border border-[#DCDAD3] bg-[#F7F6F2] px-4 py-3 text-sm outline-none focus:border-[#37699F]" placeholder="you@example.com"/>
+            <label className="mt-4 block text-[11px] font-semibold text-[#536174]">Password</label>
+            <input type="password" autoComplete={authMode === "register" ? "new-password" : "current-password"} minLength={6} required value={authPassword} onChange={e => setAuthPassword(e.target.value)} className="mt-2 w-full border border-[#DCDAD3] bg-[#F7F6F2] px-4 py-3 text-sm outline-none focus:border-[#37699F]" placeholder="At least 6 characters"/>
+            {authError && <p role="alert" className="mt-4 border border-red-200 bg-red-50 px-3 py-2 text-xs leading-5 text-red-700">{authError}</p>}
+            <button type="submit" disabled={authBusy} className="mt-6 w-full bg-[#244D83] px-5 py-3.5 text-xs font-semibold text-white transition hover:bg-[#18385F] disabled:opacity-60">{authBusy ? "Please wait..." : authMode === "register" ? "Create account" : "Sign in"}</button>
+            <div className="mt-5 flex items-center justify-between gap-3 text-[11px]">
+              <button type="button" onClick={() => { setAuthMode(authMode === "login" ? "register" : "login"); setAuthError(""); }} className="font-semibold text-[#244D83] hover:underline">{authMode === "login" ? "Create an account" : "Already have an account? Sign in"}</button>
+              <button type="button" onClick={() => setAuthOpen(false)} className="text-[#9299A2] hover:text-[#182438]">Cancel</button>
+            </div>
+          </form>
+        </div>
+      )}
 
       <main className="mx-auto max-w-[1440px] px-6 py-12 md:px-12 md:py-16">
         {page === "discover" ? (
