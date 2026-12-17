@@ -1124,62 +1124,6 @@ function App() {
     setPage("learning");
   };
 
-
-  // MCP_INTERACTION_LAYER
-  useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const noHover = window.matchMedia("(hover: none)").matches;
-
-    if (reduceMotion || noHover) return;
-
-    const cleanups: Array<() => void> = [];
-
-    document.querySelectorAll<HTMLElement>("main button").forEach((button) => {
-      const move = (event: PointerEvent) => {
-        const rect = button.getBoundingClientRect();
-        const x = (event.clientX - rect.left - rect.width / 2) * 0.07;
-        const y = (event.clientY - rect.top - rect.height / 2) * 0.07;
-        button.style.translate = `${x}px ${y}px`;
-      };
-
-      const leave = () => {
-        button.style.translate = "";
-      };
-
-      button.addEventListener("pointermove", move);
-      button.addEventListener("pointerleave", leave);
-      cleanups.push(() => {
-        button.removeEventListener("pointermove", move);
-        button.removeEventListener("pointerleave", leave);
-        button.style.translate = "";
-      });
-    });
-
-    document.querySelectorAll<HTMLElement>("main article").forEach((card) => {
-      const move = (event: PointerEvent) => {
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        card.style.setProperty("--mcp-tilt-x", `${x * 1.2}deg`);
-        card.style.setProperty("--mcp-tilt-y", `${-y * 1.2}deg`);
-      };
-
-      const leave = () => {
-        card.style.setProperty("--mcp-tilt-x", "0deg");
-        card.style.setProperty("--mcp-tilt-y", "0deg");
-      };
-
-      card.addEventListener("pointermove", move);
-      card.addEventListener("pointerleave", leave);
-      cleanups.push(() => {
-        card.removeEventListener("pointermove", move);
-        card.removeEventListener("pointerleave", leave);
-        leave();
-      });
-    });
-
-    return () => cleanups.forEach((cleanup) => cleanup());
-  }, [page]);
   return (
     <div className="min-h-screen bg-[#F7F6F2] text-[#182438]">
       <header className="sticky top-0 z-40 border-b border-[#E7E5DE] bg-[#F7F6F2]/95 backdrop-blur">
@@ -1212,13 +1156,13 @@ function App() {
             <section className="mb-14 grid gap-10 border-b border-[#E4E2DA] pb-14 md:grid-cols-[1.3fr_.7fr] md:items-end">
               <div>
                 <div className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.23em] text-[#38699F]">
-                  <span className="h-px w-8 bg-[#38699F]"/> A catalogue built for curious minds
+                  <span className="h-px w-8 bg-[#38699F]"/> Your education, organised
                 </div>
                 <h1 className="max-w-3xl text-5xl font-semibold leading-[1.02] tracking-[-.06em] md:text-7xl">
-                  Find your next course.<br/><span className="text-[#37699F]">Keep moving forward.</span>
+                  Find knowledge.<br/><span className="text-[#37699F]">Build your future.</span>
                 </h1>
                 <p className="mt-7 max-w-xl text-[14px] leading-7 text-[#727C89]">
-                  Explore courses from universities and trusted learning platforms. Compare costs, workload and academic credit, then track your learning.
+                  Discover university courses, compare learning opportunities and build a record of everything you achieve.
                 </p>
               </div>
               <div className="border border-[#E1DFD7] bg-white p-6">
@@ -1239,7 +1183,7 @@ function App() {
               <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
                 <div>
                   <div className="mb-3 text-[10px] font-bold uppercase tracking-[.23em] text-[#38699F]">The catalogue</div>
-                  <h2 className="text-3xl font-semibold tracking-[-.045em] md:text-4xl">Find something worth learning.</h2>
+                  <h2 className="text-3xl font-semibold tracking-[-.045em] md:text-4xl">Explore courses.</h2>
                   <p className="mt-2 text-[12px] text-[#77808C]">Find a course worth your time.</p>
                 </div>
                 <button onClick={() => setShowSavedOnly(!showSavedOnly)} className={`flex items-center gap-2 border px-4 py-3 text-[11px] font-semibold ${showSavedOnly ? "border-[#244D83] bg-[#E8EDF3] text-[#244D83]" : "border-[#DCDAD3] hover:bg-white"}`}>
@@ -1331,7 +1275,7 @@ function App() {
             <section className="mb-12">
               <div className="mb-4 text-[10px] font-bold uppercase tracking-[.23em] text-[#38699F]">Your personal workspace</div>
               <h1 className="text-5xl font-semibold tracking-[-.06em] md:text-6xl">My Learning.</h1>
-              <p className="mt-4 text-[13px] text-[#77808C]">Your courses, progress and achievements in one place.</p>
+              <p className="mt-4 text-[13px] text-[#77808C]">Your progress, your pace. Every step counts.</p>
             </section>
 
             <section className="mb-12 grid gap-px border border-[#E3E1D9] bg-[#E3E1D9] sm:grid-cols-2 lg:grid-cols-4">
