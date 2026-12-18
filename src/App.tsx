@@ -1564,7 +1564,7 @@ function App() {
                 <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
-                ECTS is the European Credit Transfer and Accumulation System. It measures higher education workload. One ECTS credit generally represents 2530 hours of work.
+                ECTS is the European Credit Transfer and Accumulation System. It measures higher education workload. One ECTS credit generally represents 25 to 30 hours of work.
               </p>
             </details>
 
