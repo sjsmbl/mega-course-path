@@ -284,3 +284,237 @@ footer { border-color: #dce3ec !important; }
     transition-duration: .01ms !important;
   }
 }
+
+/* MEGA COURSE PATH VISUAL POLISH V1 */
+
+/* A calmer, more consistent visual system */
+:root {
+  --mcp-ink: #14243a;
+  --mcp-muted: #66758a;
+  --mcp-line: #e3eaf2;
+  --mcp-blue: #285b91;
+  --mcp-blue-dark: #183b68;
+  --mcp-surface: #ffffff;
+  --mcp-shadow: 0 12px 34px rgba(24, 48, 78, .07);
+}
+
+body {
+  color: var(--mcp-ink);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(216, 231, 249, .42), transparent 34rem),
+    #f5f7fb;
+}
+
+#root > div.min-h-screen {
+  background: transparent !important;
+}
+
+/* Navigation */
+header {
+  background: rgba(255, 255, 255, .88) !important;
+  border-bottom: 1px solid rgba(218, 228, 239, .9) !important;
+  box-shadow: 0 3px 18px rgba(24, 48, 78, .035);
+}
+
+header nav {
+  min-height: 72px;
+}
+
+header nav > button:first-child > span:first-child {
+  border-radius: 12px;
+  box-shadow: 0 5px 12px rgba(24, 59, 104, .18);
+}
+
+header nav > div button {
+  border-radius: 10px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+header nav > div button:hover {
+  background: #edf3fa;
+}
+
+/* Page spacing and hero */
+main {
+  padding-top: 44px !important;
+}
+
+main > section:first-child {
+  border-radius: 24px !important;
+  padding: clamp(30px, 5vw, 58px);
+  margin-bottom: 62px !important;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(93, 145, 204, .28), transparent 20rem),
+    linear-gradient(125deg, #10243d 0%, #183b61 58%, #214c78 100%) !important;
+  box-shadow: 0 22px 55px rgba(16, 36, 61, .16);
+}
+
+main > section:first-child h1 {
+  max-width: 760px;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+
+main > section:first-child h1 span {
+  color: #a9cff7 !important;
+}
+
+main > section:first-child p {
+  line-height: 1.7;
+}
+
+main > section:first-child > div:nth-child(2) {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .075) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Section headings */
+main h2 {
+  letter-spacing: -.04em;
+}
+
+main > section:not(:first-child) h2 {
+  letter-spacing: -.035em;
+}
+
+/* Search and filter controls */
+main input:not([type="range"]),
+main select {
+  min-height: 44px;
+  border: 1px solid var(--mcp-line);
+  border-radius: 11px;
+  background-color: #fff;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+main input:not([type="range"]):hover,
+main select:hover {
+  border-color: #b8c9dc;
+}
+
+main input:not([type="range"]):focus,
+main select:focus {
+  border-color: #6e98c3;
+  box-shadow: 0 0 0 4px rgba(49, 95, 156, .10);
+}
+
+/* Course cards */
+main article {
+  border: 1px solid var(--mcp-line) !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, .96) !important;
+  box-shadow: 0 3px 12px rgba(24, 48, 78, .025) !important;
+  overflow: hidden;
+}
+
+main article:hover {
+  border-color: #b9cce0 !important;
+  box-shadow: var(--mcp-shadow) !important;
+  transform: translateY(-3px);
+}
+
+main article h3 {
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+
+main article button {
+  border-radius: 10px;
+  min-height: 38px;
+}
+
+main article a {
+  color: var(--mcp-blue);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+}
+
+/* Dashboard and progress surfaces */
+main section:has(input[type="range"]) article,
+main section:has(input[type="range"]) > div:first-child {
+  border-radius: 16px;
+}
+
+main input[type="range"] {
+  accent-color: var(--mcp-blue);
+}
+
+main section:has(> div > div > svg) > div {
+  border-radius: 14px;
+}
+
+/* Buttons */
+button {
+  border-radius: 10px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid rgba(49, 95, 156, .34);
+  outline-offset: 3px;
+}
+
+/* FAQ and footer */
+#faq {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .72);
+}
+
+#faq details {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+#faq details summary {
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+footer {
+  background: rgba(255, 255, 255, .48);
+}
+
+/* Mobile refinements */
+@media (max-width: 700px) {
+  main {
+    padding-top: 22px !important;
+    padding-bottom: 44px !important;
+  }
+
+  main > section:first-child {
+    border-radius: 19px !important;
+    padding: 28px 22px;
+    margin-bottom: 42px !important;
+  }
+
+  main > section:first-child h1 {
+    font-size: clamp(38px, 10.5vw, 54px);
+    line-height: 1.05;
+  }
+
+  main article {
+    border-radius: 14px !important;
+  }
+
+  header nav {
+    min-height: 66px;
+  }
+
+  #faq {
+    border-radius: 16px;
+    padding: 42px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main article,
+  button,
+  header nav > div button {
+    transition: none !important;
+  }
+}
