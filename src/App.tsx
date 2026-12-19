@@ -1095,11 +1095,6 @@ const courses: Course[] = [
 
 ];
 
-const completedAnthropic: Record<string, LearningRecord> = {
-  "anthropic-claude-101": { status: "completed", progress: 100, hours: 0 },
-  "anthropic-ai-fluency-framework": { status: "completed", progress: 100, hours: 0 },
-  "anthropic-ai-fluency-students": { status: "completed", progress: 100, hours: 0 }
-};
 const emptyRecord: LearningRecord = {
   status: "planned",
   progress: 0,
@@ -1110,8 +1105,8 @@ function App() {
   const [page, setPage] = useState<"discover" | "learning">("discover");
   const [search, setSearch] = useState("");
   const [subject, setSubject] = useState("All subjects");
-  const [saved, setSaved] = useState<string[]>(Object.keys(completedAnthropic));
-  const [records, setRecords] = useState<Record<string, LearningRecord>>(completedAnthropic);
+  const [saved, setSaved] = useState<string[]>([]);
+  const [records, setRecords] = useState<Record<string, LearningRecord>>({});
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
@@ -1127,8 +1122,8 @@ function App() {
       const stored = localStorage.getItem("mcp-learning-v1");
       if (stored) {
         const parsed = JSON.parse(stored);
-        setSaved([...new Set([...(parsed.saved ?? []), ...Object.keys(completedAnthropic)])]);
-        setRecords({ ...(parsed.records ?? {}), ...completedAnthropic });
+        setSaved(parsed.saved ?? []);
+        setRecords(parsed.records ?? {});
       }
     } catch {
       console.warn("Could not load saved learning data.");
@@ -1165,13 +1160,11 @@ function App() {
           ...(local.saved ?? []),
           ...saved,
           ...((cloud.saved as string[] | undefined) ?? []),
-          ...Object.keys(completedAnthropic)
         ])];
         const mergedRecords = {
           ...(local.records ?? {}),
           ...records,
           ...((cloud.records as Record<string, LearningRecord> | undefined) ?? {}),
-          ...completedAnthropic
         };
         if (!active) return;
         setSaved(mergedSaved);
@@ -1254,6 +1247,14 @@ function App() {
         ? previous.filter(item => item !== id)
         : [...previous, id]
     );
+  };
+
+  const removeFromWorkspace = (id: string) => {
+    setSaved(previous => previous.filter(item => item !== id));
+    setRecords(previous => ({
+      ...previous,
+      [id]: { ...(previous[id] ?? emptyRecord), status: "planned", progress: 0, hours: 0 }
+    }));
   };
 
   const filteredCourses = useMemo(() => {
@@ -1546,7 +1547,7 @@ function App() {
                         </label>
                         <div className="flex items-center gap-4">
                           <a href={course.url} target="_blank" rel="noreferrer" className="text-[10px] font-semibold text-[#244D83] hover:underline">Open course <ExternalLink size={12} className="ml-1 inline"/></a>
-                          <button onClick={() => toggleSaved(course.id)} className="text-[10px] text-[#9299A2] hover:text-red-600">Remove</button>
+                          <button onClick={() => removeFromWorkspace(course.id)} className="text-[10px] text-[#9299A2] hover:text-red-600">Remove</button>
                         </div>
                       </div>
                     </article>;
@@ -1694,6 +1695,10 @@ function App() {
 }
 
 export default App;
+
+
+
+
 
 
 
