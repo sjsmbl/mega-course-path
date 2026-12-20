@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { auth, db } from "./lib/firebase";
@@ -112,8 +112,8 @@ const courses: Course[] = [
     url: "https://learningforlife.tudelft.nl/introduction-aeronautical-engineering/",
     cost: "Free",
     certificate: "Optional paid certificate",
-    ects: 0,
-    hours: 0,
+    ects:null,
+    hours:null,
     verified: true
   },
   {
@@ -126,8 +126,8 @@ const courses: Course[] = [
     url: "https://learningforlife.tudelft.nl/introduction-to-aerospace-structures-and-materials/",
     cost: "Free",
     certificate: "Optional paid certificate",
-    ects: 0,
-    hours: 0,
+    ects:null,
+    hours:null,
     verified: true
   },
   {
@@ -140,8 +140,8 @@ const courses: Course[] = [
     url: "https://learn.mit.edu/search?resource=5118&resource_title=introduction-to-aerospace-engineering-and-design",
     cost: "Free",
     certificate: "No certificate listed",
-    ects: 0,
-    hours: 0,
+    ects:null,
+    hours:null,
     verified: true
   },
   {
@@ -154,8 +154,8 @@ const courses: Course[] = [
     url: "https://learn.mit.edu/search?resource=2766&resource_title=introduction-to-aerospace-engineering-astronautics-and",
     cost: "Free",
     certificate: "No certificate listed",
-    ects: 0,
-    hours: 0,
+    ects:null,
+    hours:null,
     verified: true
   },
   {
@@ -168,8 +168,8 @@ const courses: Course[] = [
     url: "https://learn.mit.edu/search?resource=5199&resource_title=introduction-to-propulsion-systems",
     cost: "Free",
     certificate: "No certificate listed",
-    ects: 0,
-    hours: 0,
+    ects:null,
+    hours:null,
     verified: true
   },
   {
@@ -182,8 +182,8 @@ const courses: Course[] = [
     url: "https://learn.mit.edu/search?resource=4980&resource_title=rocket-propulsion",
     cost: "Free",
     certificate: "No certificate listed",
-    ects: 0,
-    hours: 0,
+    ects:null,
+    hours:null,
     verified: true
   },
   {
@@ -196,8 +196,8 @@ const courses: Course[] = [
     url: "https://learn.mit.edu/search?resource=3511&resource_title=aerodynamics",
     cost: "Free",
     certificate: "No certificate listed",
-    ects: 0,
-    hours: 0,
+    ects:null,
+    hours:null,
     verified: true
   },
   {
@@ -210,8 +210,8 @@ const courses: Course[] = [
     url: "https://learn.mit.edu/search?resource=4832&resource_title=satellite-engineering",
     cost: "Free",
     certificate: "No certificate listed",
-    ects: 0,
-    hours: 0,
+    ects:null,
+    hours:null,
     verified: true
   },
   {
@@ -224,8 +224,8 @@ const courses: Course[] = [
     url: "https://learn.mit.edu/search?resource=3585&resource_title=unified-engineering-materials-and-structures",
     cost: "Free",
     certificate: "No certificate listed",
-    ects: 0,
-    hours: 0,
+    ects:null,
+    hours:null,
     verified: true
   },
   {
@@ -238,8 +238,8 @@ const courses: Course[] = [
     url: "https://learn.mit.edu/search?resource=5733&resource_title=unified-engineering-i-ii-iii-iv",
     cost: "Free",
     certificate: "No certificate listed",
-    ects: 0,
-    hours: 0,
+    ects:null,
+    hours:null,
     verified: true
   },
   {
@@ -252,7 +252,7 @@ const courses: Course[] = [
     url: "https://innovationspace.ansys.com/product/flow-over-an-airfoil/",
     cost: "Free",
     certificate: "Free Credly digital completion badge",
-    ects: 0,
+    ects:null,
     hours: 5,
     verified: true
   },
@@ -266,7 +266,7 @@ const courses: Course[] = [
     url: "https://innovationspace.ansys.com/product/aero-elasticity-and-aircraft-design/",
     cost: "Free",
     certificate: "Free Credly digital completion badge",
-    ects: 0,
+    ects:null,
     hours: 6,
     verified: true
   },
@@ -280,7 +280,7 @@ const courses: Course[] = [
     url: "https://innovationspace.ansys.com/product/understanding-circulation-and-flutter-analysis/",
     cost: "Free",
     certificate: "Free Credly digital completion badge",
-    ects: 0,
+    ects:null,
     hours: 5,
     verified: true
   },
@@ -294,7 +294,7 @@ const courses: Course[] = [
     url: "https://innovationspace.ansys.com/product/supersonic-subsonic-and-two-dimensional-flows/",
     cost: "Free",
     certificate: "Free Credly digital completion badge",
-    ects: 0,
+    ects:null,
     hours: 6,
     verified: true
   },
@@ -308,7 +308,7 @@ const courses: Course[] = [
     url: "https://innovationspace.ansys.com/product/aerodynamics-theory-and-applications/",
     cost: "Free",
     certificate: "Free Credly digital completion badge; availability to confirm",
-    ects: 0,
+    ects:null,
     hours: 4,
     verified: true
   },
@@ -322,7 +322,7 @@ const courses: Course[] = [
     url: "https://innovationspace.ansys.com/product/what-are-fluids/",
     cost: "Free",
     certificate: "Free Credly digital completion badge",
-    ects: 0,
+    ects:null,
     hours: 5,
     verified: true
   },
@@ -336,7 +336,7 @@ const courses: Course[] = [
     url: "https://innovationspace.ansys.com/product/kinematika-fluida/",
     cost: "Free",
     certificate: "Free Credly digital completion badge",
-    ects: 0,
+    ects:null,
     hours: 4,
     verified: true
   },
@@ -350,7 +350,7 @@ const courses: Course[] = [
     url: "https://innovationspace.ansys.com/product/stress-analysis-in-solid-mechanics/",
     cost: "Free",
     certificate: "Free Credly digital completion badge",
-    ects: 0,
+    ects:null,
     hours: 3,
     verified: true
   },
@@ -364,7 +364,7 @@ const courses: Course[] = [
     url: "https://innovationspace.ansys.com/product/structural-dynamics-principles-and-applications/",
     cost: "Free",
     certificate: "Free Credly digital completion badge",
-    ects: 0,
+    ects:null,
     hours: 5,
     verified: true
   },
@@ -378,7 +378,7 @@ const courses: Course[] = [
     url: "https://innovationspace.ansys.com/product/point-loading-of-cantilever-beam/",
     cost: "Free",
     certificate: "Free Credly digital completion badge",
-    ects: 0,
+    ects:null,
     hours: 2,
     verified: true
   },
@@ -1055,19 +1055,19 @@ const courses: Course[] = [
   { id:"kaggle-deep-learning", title:"Intro to Deep Learning", provider:"Kaggle", subject:"AI Development", level:"Intermediate", description:"Understand neural networks and build introductory deep-learning models.", url:"https://www.kaggle.com/learn/intro-to-deep-learning", cost:"Free", certificate:"Kaggle course completion certificate", ects:null, hours:null, verified:true },
   { id:"kaggle-cv", title:"Computer Vision", provider:"Kaggle", subject:"AI Development", level:"Intermediate", description:"Explore image classification and computer-vision techniques using machine learning.", url:"https://www.kaggle.com/learn/computer-vision", cost:"Free", certificate:"Kaggle course completion certificate", ects:null, hours:null, verified:true },
   { id:"kaggle-nlp", title:"Natural Language Processing", provider:"Kaggle", subject:"AI Development", level:"Intermediate", description:"Learn introductory methods for processing and analysing human language with machine learning.", url:"https://www.kaggle.com/learn/natural-language-processing", cost:"Free", certificate:"Kaggle course completion certificate", ects:null, hours:null, verified:true },
-  { id:"hp-data-storytelling", title:"Data Storytelling Basics", provider:"HP LIFE", subject:"Business & Economics", level:"Beginner", description:"Turn raw data into clear narratives that support communication and decision-making.", url:"https://www.life-global.org/course/456-data-storytelling-basics", cost:"Free", certificate:"Free Certificate of Completion", ects:null, hours:null, verified:true },
-  { id:"hp-business-email", title:"Business Email", provider:"HP LIFE", subject:"Business & Economics", level:"Beginner", description:"Develop clear, professional and effective business email communication skills.", url:"https://www.life-global.org/course/414-business-email", cost:"Free", certificate:"Free Certificate of Completion", ects:null, hours:null, verified:true },
-  { id:"hp-presentations", title:"Effective Presentations", provider:"HP LIFE", subject:"Business & Economics", level:"Beginner", description:"Plan and deliver presentations that communicate ideas clearly to an audience.", url:"https://www.life-global.org/course/12-effective-presentations", cost:"Free", certificate:"Free Certificate of Completion", ects:null, hours:null, verified:true },
-  { id:"hp-business-comms", title:"Business Communications", provider:"HP LIFE", subject:"Business & Economics", level:"Beginner", description:"Understand business communication and build a practical communication framework.", url:"https://www.life-global.org/course/9-business-communications-", cost:"Free", certificate:"Free Certificate of Completion", ects:null, hours:null, verified:true },
+  { id:"hp-data-storytelling", title:"Data Storytelling Basics", provider:"HP LIFE", subject:"Business & Economics", level:"Beginner", description:"Turn raw data into clear narratives that support communication and decision-making.", url:"https://www.life-global.org/course/456-data-storytelling-basics", cost:"Free", certificate:"Free Certificate of Completion", ects:null, hours:1, verified:true },
+  { id:"hp-business-email", title:"Business Email", provider:"HP LIFE", subject:"Business & Economics", level:"Beginner", description:"Develop clear, professional and effective business email communication skills.", url:"https://www.life-global.org/course/414-business-email", cost:"Free", certificate:"Free Certificate of Completion", ects:null, hours:1, verified:true },
+  { id:"hp-presentations", title:"Effective Presentations", provider:"HP LIFE", subject:"Business & Economics", level:"Beginner", description:"Plan and deliver presentations that communicate ideas clearly to an audience.", url:"https://www.life-global.org/course/12-effective-presentations", cost:"Free", certificate:"Free Certificate of Completion", ects:null, hours:1, verified:true },
+  { id:"hp-business-comms", title:"Business Communications", provider:"HP LIFE", subject:"Business & Economics", level:"Beginner", description:"Understand business communication and build a practical communication framework.", url:"https://www.life-global.org/course/9-business-communications-", cost:"Free", certificate:"Free Certificate of Completion", ects:null, hours:1, verified:true },
   { id:"openlearn-business-types", title:"Different Types of Business", provider:"The Open University", subject:"Business & Economics", level:"Beginner", description:"Compare businesses by size, sector, ownership and organisational structure.", url:"https://www.open.edu/openlearn/money-business/business-strategy-studies/different-types-business/content-section-0", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:3, verified:true },
   { id:"openlearn-entrepreneurship", title:"Entrepreneurship  From Ideas to Reality", provider:"The Open University", subject:"Business & Economics", level:"Intermediate", description:"Explore business ideas, business models, funding options and the process of starting a venture.", url:"https://www.open.edu/openlearn/money-business/entrepreneurship-ideas-reality/", cost:"Free", certificate:"Free Statement of Participation and digital badge", ects:null, hours:24, verified:true },
   { id:"openlearn-commercial", title:"Commercial Awareness", provider:"The Open University", subject:"Business & Economics", level:"Beginner", description:"Understand how organisations create value and how different roles contribute to business outcomes.", url:"https://www.open.edu/openlearn/money-business/leadership-management/commercial-awareness/content-section-0", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:2, verified:true },
   { id:"openlearn-sector", title:"Understanding Your Sector", provider:"The Open University", subject:"Business & Economics", level:"Beginner", description:"Explore an industry sector, its employers and the factors that influence its development.", url:"https://www.open.edu/openlearn/money-business/understanding-your-sector", cost:"Free", certificate:"Free Statement of Participation and digital badge", ects:null, hours:24, verified:true },
-  { id:"openlearn-money", title:"Managing My Money", provider:"The Open University", subject:"Business & Economics", level:"Beginner", description:"Learn about budgeting, borrowing, saving, investments, insurance and personal financial decisions.", url:"https://www.open.edu/openlearn/money-business/managing-my-money/content-section-overview", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:null, verified:true },
-  { id:"openlearn-bookkeeping", title:"Introduction to Bookkeeping and Accounting", provider:"The Open University", subject:"Business & Economics", level:"Beginner", description:"Understand double-entry bookkeeping and the basics of financial statements.", url:"https://www.open.edu/openlearn/money-management/free-courses", cost:"Free course catalogue", certificate:"Certificate availability depends on the selected course", ects:null, hours:8, verified:true },
-  { id:"openlearn-marketing", title:"Marketing in the 21st Century", provider:"The Open University", subject:"Business & Economics", level:"Intermediate", description:"Explore marketing strategy and how organisations plan and deliver marketing activities.", url:"https://www.open.edu/openlearn/money-management/free-courses", cost:"Free course catalogue", certificate:"Certificate availability depends on the selected course", ects:null, hours:6, verified:true },
-  { id:"openlearn-customers", title:"Understanding Your Customers", provider:"The Open University", subject:"Business & Economics", level:"Intermediate", description:"Learn key marketing concepts and compare consumer and business-to-business marketing.", url:"https://www.open.edu/openlearn/money-management/free-courses", cost:"Free course catalogue", certificate:"Certificate availability depends on the selected course", ects:null, hours:8, verified:true },
-  { id:"openlearn-operations", title:"Introduction to Operations Management", provider:"The Open University", subject:"Business & Economics", level:"Intermediate", description:"Understand the role of operations management and its influence on organisational performance.", url:"https://www.open.edu/openlearn/money-management/free-courses", cost:"Free course catalogue", certificate:"Certificate availability depends on the selected course", ects:null, hours:6, verified:true },
+  { id:"openlearn-money", title:"Managing My Money", provider:"The Open University", subject:"Business & Economics", level:"Beginner", description:"Learn about budgeting, borrowing, saving, investments, insurance and personal financial decisions.", url:"https://www.open.edu/openlearn/money-business/managing-my-money/content-section-overview", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:24, verified:true },
+  { id:"openlearn-bookkeeping", title:"Introduction to Bookkeeping and Accounting", provider:"The Open University", subject:"Business & Economics", level:"Beginner", description:"Understand double-entry bookkeeping and the basics of financial statements.", url:"https://www.open.edu/openlearn/money-business/introduction-bookkeeping-and-accounting/content-section-0/", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:8, verified:true },
+  { id:"openlearn-marketing", title:"Marketing in the 21st Century", provider:"The Open University", subject:"Business & Economics", level:"Intermediate", description:"Explore marketing strategy and how organisations plan and deliver marketing activities.", url:"https://www.open.edu/openlearn/money-business/marketing-the-21st-century/content-section-0", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:6, verified:true },
+  { id:"openlearn-customers", title:"Understanding Your Customers", provider:"The Open University", subject:"Business & Economics", level:"Intermediate", description:"Learn key marketing concepts and compare consumer and business-to-business marketing.", url:"https://www.open.edu/openlearn/money-business/understanding-your-customers/content-section-0", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:8, verified:true },
+  { id:"openlearn-operations", title:"Introduction to Operations Management", provider:"The Open University", subject:"Business & Economics", level:"Intermediate", description:"Understand the role of operations management and its influence on organisational performance.", url:"https://www.open.edu/openlearn/money-business/business-strategy-studies/introduction-operations-management/content-section-0", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:6, verified:true },
   { id:"fcc-responsive", title:"Responsive Web Design", provider:"freeCodeCamp", subject:"Computer Science", level:"Beginner", description:"Learn HTML, CSS, accessibility and responsive layouts by building web projects.", url:"https://www.freecodecamp.org/learn/2022/responsive-web-design/", cost:"Free", certificate:"Free certification after completing the required projects", ects:null, hours:null, verified:true },
   { id:"fcc-javascript", title:"JavaScript Algorithms and Data Structures", provider:"freeCodeCamp", subject:"Computer Science", level:"Beginner", description:"Learn JavaScript fundamentals, algorithms, data structures and problem-solving.", url:"https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", cost:"Free", certificate:"Free certification after completing the required projects", ects:null, hours:null, verified:true },
   { id:"fcc-frontend", title:"Front End Development Libraries", provider:"freeCodeCamp", subject:"Computer Science", level:"Intermediate", description:"Explore front-end development libraries and build interactive web applications.", url:"https://www.freecodecamp.org/learn/front-end-development-libraries/", cost:"Free", certificate:"Free certification after completing the required projects", ects:null, hours:null, verified:true },
@@ -1076,23 +1076,26 @@ const courses: Course[] = [
   { id:"kaggle-sql", title:"Intro to SQL", provider:"Kaggle", subject:"Computer Science", level:"Beginner", description:"Learn SQL basics for retrieving, filtering and analysing data in relational databases.", url:"https://www.kaggle.com/learn/intro-to-sql", cost:"Free", certificate:"Kaggle course completion certificate", ects:null, hours:null, verified:true },
   { id:"kaggle-advanced-sql", title:"Advanced SQL", provider:"Kaggle", subject:"Computer Science", level:"Intermediate", description:"Practise more advanced SQL techniques for joining and analysing datasets.", url:"https://www.kaggle.com/learn/advanced-sql", cost:"Free", certificate:"Kaggle course completion certificate", ects:null, hours:null, verified:true },
   { id:"cisco-networking", title:"Networking Basics", provider:"Cisco Networking Academy", subject:"Computer Science", level:"Beginner", description:"Learn how computer networks operate and understand core networking concepts.", url:"https://www.netacad.com/", cost:"Free", certificate:"Course completion recognition; check the course page for current details", ects:null, hours:22, verified:true },
-  { id:"cisco-python", title:"Python Essentials 1", provider:"Cisco Networking Academy", subject:"Computer Science", level:"Beginner", description:"Learn Python programming fundamentals, syntax and basic problem-solving.", url:"https://www.netacad.com/", cost:"Free learning access", certificate:"Course completion recognition; check the course page for current details", ects:null, hours:null, verified:true },
+  { id:"cisco-python", title:"Python Essentials 1", provider:"Cisco Networking Academy", subject:"Computer Science", level:"Beginner", description:"Learn Python programming fundamentals, syntax and basic problem-solving.", url:"https://www.netacad.com/", cost:"Free learning access", certificate:"Course completion recognition; check the course page for current details", ects:null, hours:30, verified:true },
   { id:"cisco-hardware", title:"Computer Hardware Basics", provider:"Cisco Networking Academy", subject:"Computer Science", level:"Beginner", description:"Explore computer components, hardware functions and basic troubleshooting concepts.", url:"https://www.netacad.com/", cost:"Free learning access", certificate:"Course completion recognition; check the course page for current details", ects:null, hours:null, verified:true },
   { id:"openlearn-academic", title:"Developing Good Academic Practice", provider:"The Open University", subject:"Education", level:"Intermediate", description:"Build good academic habits for studying, completing assignments and producing assessments.", url:"https://www.open.edu/openlearn/education-development/education/developing-good-academic-practice/content-section-0", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:5, verified:true },
   { id:"openlearn-succeed-learning", title:"Succeed with Learning", provider:"The Open University", subject:"Education", level:"Beginner", description:"Explore learning strategies, goal-setting and ways to become a more effective independent learner.", url:"https://www.open.edu/openlearn/education-development/succeed-learning/content-section-overview", cost:"Free", certificate:"Free Statement of Participation and digital badge", ects:null, hours:24, verified:true },
   { id:"openlearn-open-education", title:"Open Education", provider:"The Open University", subject:"Education", level:"Advanced", description:"Examine open education, online learning and the opportunities and challenges of open educational practice.", url:"https://www.open.edu/openlearn/education-development/open-education/content-section-0", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:40, verified:true },
   { id:"openlearn-teaching-online", title:"Take Your Teaching Online", provider:"The Open University", subject:"Education", level:"Intermediate", description:"Understand the skills and decisions involved in designing and delivering online teaching.", url:"https://www.open.edu/openlearn/education-development/education/take-your-teaching-online/", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:null, verified:true },
   { id:"openlearn-children-learning", title:"Supporting Children's Learning in Primary Education Today", provider:"The Open University", subject:"Education", level:"Beginner", description:"Explore learning and teaching in primary education, including inclusion and support for young learners.", url:"https://www.open.edu/openlearn/education-development/supporting-childrens-learning-primary-education-today", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:5, verified:true },
-  { id:"openlearn-education-it", title:"IT in Everyday Life", provider:"The Open University", subject:"Education", level:"Beginner", description:"Understand how information and communication technologies shape everyday life and society.", url:"https://www.open.edu/openlearn/science-maths-technology/it-everyday-life/content-section-0", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:null, verified:true },
+  { id:"openlearn-education-it", title:"IT in Everyday Life", provider:"The Open University", subject:"Education", level:"Beginner", description:"Understand how information and communication technologies shape everyday life and society.", url:"https://www.open.edu/openlearn/science-maths-technology/it-everyday-life/content-section-0", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:4, verified:true },
   { id:"openlearn-learning-skills", title:"Succeed with Maths: Part 1", provider:"The Open University", subject:"Education", level:"Beginner", description:"Strengthen number skills, fractions, percentages and practical mathematical problem-solving.", url:"https://www.open.edu/openlearn/science-maths-technology/succeed-maths-part-1/content-section-0", cost:"Free", certificate:"Free Statement of Participation and digital badge", ects:null, hours:24, verified:true },
   { id:"openlearn-engineering", title:"Introducing Engineering", provider:"The Open University", subject:"Science & Engineering", level:"Beginner", description:"Explore engineering design, manufacturing, materials and electricity generation.", url:"https://www.open.edu/openlearn/science-maths-technology/introducing-engineering/", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:15, verified:true },
-  { id:"openlearn-electronics", title:"An Introduction to Electronics", provider:"The Open University", subject:"Science & Engineering", level:"Intermediate", description:"Explore electronic devices, circuits and the basic principles behind electronic systems.", url:"https://www.open.edu/openlearn/science-maths-technology/free-courses", cost:"Free course catalogue", certificate:"Certificate availability depends on the selected course", ects:null, hours:10, verified:true },
+  { id:"openlearn-electronics", title:"An Introduction to Electronics", provider:"The Open University", subject:"Science & Engineering", level:"Intermediate", description:"Explore electronic devices, circuits and the basic principles behind electronic systems.", url:"https://www.open.edu/openlearn/science-maths-technology/an-introduction-electronics", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:10, verified:true },
   { id:"openlearn-maths-science", title:"Mathematics for Science and Technology", provider:"The Open University", subject:"Science & Engineering", level:"Beginner", description:"Build mathematical skills used in science, technology and engineering applications.", url:"https://www.open.edu/openlearn/science-maths-technology/mathematics-science-and-technology/content-section-overview", cost:"Free", certificate:"Free Statement of Participation and digital badge", ects:null, hours:24, verified:true },
   { id:"openlearn-basic-science", title:"Basic Science: Understanding Numbers", provider:"The Open University", subject:"Science & Engineering", level:"Beginner", description:"Use numbers, averages and percentages to describe and interpret the natural world.", url:"https://www.open.edu/openlearn/science-maths-technology/basic-science-understanding-numbers/content-section-overview", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:12, verified:true },
-  { id:"openlearn-exoplanets", title:"An Introduction to Exoplanets", provider:"The Open University", subject:"Science & Engineering", level:"Beginner", description:"Discover planets beyond our solar system and the scientific methods used to study them.", url:"https://www.open.edu/openlearn/science-maths-technology/free-courses", cost:"Free course catalogue", certificate:"Certificate availability depends on the selected course", ects:null, hours:24, verified:true },
+  { id:"openlearn-exoplanets", title:"An Introduction to Exoplanets", provider:"The Open University", subject:"Science & Engineering", level:"Beginner", description:"Discover planets beyond our solar system and the scientific methods used to study them.", url:"https://www.open.edu/openlearn/science-maths-technology/an-introduction-exoplanets", cost:"Free", certificate:"Free Statement of Participation and digital badge", ects:null, hours:24, verified:true },
   { id:"openlearn-risk-engineering", title:"Assessing Risk in Engineering, Work and Life", provider:"The Open University", subject:"Science & Engineering", level:"Beginner", description:"Understand risk assessment, accident prevention and decision-making in engineering and everyday contexts.", url:"https://www.open.edu/openlearn/science-maths-technology/engineering-technology/assessing-risk-engineering-work-and-life/content-section-0/", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:10, verified:true },
-  { id:"openlearn-manufacturing", title:"Manufacturing", provider:"The Open University", subject:"Science & Engineering", level:"Beginner", description:"Learn how products are made and explore materials, processes and manufacturing systems.", url:"https://www.open.edu/openlearn/science-maths-technology/free-courses", cost:"Free course catalogue", certificate:"Certificate availability depends on the selected course", ects:null, hours:20, verified:true }
-
+  { id:"openlearn-manufacturing", title:"Manufacturing", provider:"The Open University", subject:"Science & Engineering", level:"Beginner", description:"Learn how products are made and explore materials, processes and manufacturing systems.", url:"https://www.open.edu/openlearn/science-maths-technology/design-innovation/manufacturing/content-section-0", cost:"Free", certificate:"Free Statement of Participation", ects:null, hours:20, verified:true },
+  { id:"oulu-entrepreneurship", title:"Innovative Entrepreneurship", provider:"University of Oulu", subject:"Business & Economics", level:"Beginner", description:"Learn the foundations of entrepreneurship through independent study, videos and quizzes.", url:"https://digicampus.fi/course/view.php?id=6941", cost:"Free", certificate:"2 ECTS academic credits after successful completion and registration", ects:2, hours:null, verified:true },
+  { id:"lut-carbon-transport", title:"Climate Action Solutions for Carbon Neutral Transport", provider:"LUT University", subject:"Business & Economics", level:"Beginner", description:"Explore solutions for reducing emissions in transport systems.", url:"https://mooc.lut.fi/course/index.php?categoryid=2&lang=en", cost:"Free", certificate:"2 ECTS", ects:2, hours:null, verified:true },
+  { id:"lut-power-to-x", title:"Climate Action Power-to-X", provider:"LUT University", subject:"Science & Engineering", level:"Beginner", description:"Explore Power-to-X technologies and their role in the energy transition.", url:"https://mooc.lut.fi/course/index.php?categoryid=2&lang=en", cost:"Free", certificate:"2 ECTS", ects:2, hours:null, verified:true },
+  { id:"lut-sustainable-production", title:"Climate Action Sustainable Design and Production", provider:"LUT University", subject:"Business & Economics", level:"Beginner", description:"Learn about sustainable product design and production.", url:"https://mooc.lut.fi/course/index.php?categoryid=2&lang=en", cost:"Free", certificate:"2 ECTS", ects:2, hours:null, verified:true },
 ];
 
 const emptyRecord: LearningRecord = {
@@ -1516,7 +1519,7 @@ function App() {
                     return <article key={course.id} className="border border-[#E2E0D8] bg-white p-6 md:p-7">
                       <div className="flex flex-col justify-between gap-5 md:flex-row md:items-start">
                         <div className="max-w-2xl">
-                          <div className="text-[10px] font-semibold text-[#77808C]">{course.provider} В· {course.subject}</div>
+                          <div className="text-[10px] font-semibold text-[#77808C]">{course.provider} Р’В· {course.subject}</div>
                           <h3 className="mt-2 text-xl font-semibold tracking-tight">{course.title}</h3>
                           <div className="mt-3 flex items-center gap-2 text-[10px] text-[#77808C]">
                             {record.status === "completed" ? <CheckCircle2 size={14} className="text-[#38699F]"/> : record.status === "in-progress" ? <Play size={13} className="text-[#38699F]"/> : <Circle size={13}/>}
@@ -1584,7 +1587,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 What is Mega Course Path?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 Mega Course Path helps students discover online courses, university learning opportunities and educational resources from providers around the world.
@@ -1594,7 +1597,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Is Mega Course Path free?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 Yes. Browsing our catalogue is free. Individual course providers may charge for certificates, examinations or additional services.
@@ -1604,7 +1607,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Are courses certified?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 It depends on the provider. Some courses offer certificates, digital badges or statements of participation. Others provide learning materials without a certificate.
@@ -1614,7 +1617,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 What are ECTS credits?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 ECTS is the European Credit Transfer and Accumulation System. It measures higher education workload. One ECTS credit generally represents 25 to 30 hours of work.
@@ -1624,7 +1627,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Can I earn university credits?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 Some listed courses award ECTS credits. Always check the course provider's requirements and confirm credit recognition with your university.
@@ -1634,7 +1637,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 How are courses selected?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 We aim to list useful courses from universities, educational organisations and recognised learning platforms, considering accessibility, quality and academic opportunities.
@@ -1644,7 +1647,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Do I need an account?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 You can explore the course catalogue without creating an account. You can use the My Learning area to manage your learning activity.
@@ -1654,7 +1657,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Can I suggest a course?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 We welcome suggestions for useful courses, especially free courses and programmes that award recognised academic credits.
@@ -1664,7 +1667,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Is Mega Course Path affiliated with universities?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 Mega Course Path is an independent educational discovery project. Listing a course does not imply an official partnership or endorsement.
@@ -1674,7 +1677,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Who can use Mega Course Path?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 Anyone interested in learning can explore the platform, including students, university applicants and lifelong learners.
@@ -1687,7 +1690,7 @@ function App() {
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 px-6 py-8 text-[10px] text-[#818995] md:flex-row md:px-12">
           <span className="font-bold text-[#1D3049]">mega course path.</span>
           <span>Learn without limits.</span>
-          <span>Independent educational discovery project В· 2026</span>
+          <span>Independent educational discovery project Р’В· 2026</span>
         </div>
       </footer>
     </div>
