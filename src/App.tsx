@@ -1589,7 +1589,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 What is Mega Course Path?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 Mega Course Path helps students discover online courses, university learning opportunities and educational resources from providers around the world.
@@ -1599,7 +1599,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Is Mega Course Path free?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 Yes. Browsing our catalogue is free. Individual course providers may charge for certificates, examinations or additional services.
@@ -1609,7 +1609,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Are courses certified?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 It depends on the provider. Some courses offer certificates, digital badges or statements of participation. Others provide learning materials without a certificate.
@@ -1619,7 +1619,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 What are ECTS credits?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 ECTS is the European Credit Transfer and Accumulation System. It measures higher education workload. One ECTS credit generally represents 25 to 30 hours of work.
@@ -1629,7 +1629,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Can I earn university credits?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 Some listed courses award ECTS credits. Always check the course provider's requirements and confirm credit recognition with your university.
@@ -1639,7 +1639,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 How are courses selected?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 We aim to list useful courses from universities, educational organisations and recognised learning platforms, considering accessibility, quality and academic opportunities.
@@ -1649,7 +1649,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Do I need an account?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 You can explore the course catalogue without creating an account. You can use the My Learning area to manage your learning activity.
@@ -1659,7 +1659,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Can I suggest a course?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 We welcome suggestions for useful courses, especially free courses and programmes that award recognised academic credits.
@@ -1669,7 +1669,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Is Mega Course Path affiliated with universities?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 Mega Course Path is an independent educational discovery project. Listing a course does not imply an official partnership or endorsement.
@@ -1679,7 +1679,7 @@ function App() {
             <details className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#17243A]">
                 Who can use Mega Course Path?
-                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">вЊ„</span>
+                <span className="text-xl text-[#315E9F] transition-transform group-open:rotate-180">⌄</span>
               </summary>
               <p className="mt-4 text-sm leading-7 text-[#818995]">
                 Anyone interested in learning can explore the platform, including students, university applicants and lifelong learners.
