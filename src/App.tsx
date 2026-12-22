@@ -4,7 +4,7 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 import { auth, db } from "./lib/firebase";
 import ChristmasTheme from "./themes/christmas/ChristmasTheme";
 import {
-  ArrowRight, BookOpen, GraduationCap, Search, Bookmark,
+  ArrowRight, BookOpen, GraduationCap, Search, Bookmark, Moon, Sun,
   ChartNoAxesCombined, ShieldCheck, Clock3, CheckCircle2, Circle,
   Play, Plus, Library, Target, ExternalLink, Filter, X
 } from "lucide-react";
@@ -1107,6 +1107,7 @@ const emptyRecord: LearningRecord = {
 
 function App() {
   const [page, setPage] = useState<"discover" | "learning">("discover");
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("mcp-theme") === "dark");
   const [search, setSearch] = useState("");
   const [subject, setSubject] = useState("All subjects");
   const [saved, setSaved] = useState<string[]>([]);
@@ -1120,6 +1121,10 @@ function App() {
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
   const [cloudReady, setCloudReady] = useState(false);
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? "dark" : "light";
+    localStorage.setItem("mcp-theme", darkMode ? "dark" : "light");
+  }, [darkMode]);
 
   useEffect(() => {
     try {
@@ -1315,7 +1320,8 @@ function App() {
               <ChartNoAxesCombined size={15} className="mr-2 inline"/> My Learning
               {learningCourses.length > 0 && <span className="ml-2 rounded-full bg-[#244D83] px-2 py-0.5 text-[9px] text-white">{learningCourses.length}</span>}
             </button>
-{user ? (
+<button onClick={() => setDarkMode(value => !value)} title={darkMode ? "Switch to light mode" : "Switch to dark mode"} aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"} className="px-3 py-3 text-[#77808C] hover:bg-[#E8EDF3]"><>{darkMode ? <Sun size={17}/> : <Moon size={17}/>}</></button>
+              {user ? (
               <div className="flex items-center gap-2 border-l border-[#E1DFD7] pl-3">
                 <span className="hidden max-w-[150px] truncate text-[10px] text-[#77808C] sm:block">{user.email}</span>
                 <button onClick={() => void signOut(auth)} className="px-3 py-3 text-[11px] font-semibold text-[#244D83] hover:bg-[#E8EDF3]">Sign out</button>
