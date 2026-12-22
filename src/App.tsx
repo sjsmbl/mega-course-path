@@ -1293,7 +1293,8 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#182438]">`r`n      <ChristmasTheme />
+    <div className="min-h-screen bg-[#F7F6F2] text-[#182438]">
+      <ChristmasTheme />
       <header className="sticky top-0 z-40 border-b border-[#E7E5DE] bg-[#F7F6F2]/95 backdrop-blur">
         <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4 md:px-12">
           <button onClick={() => setPage("discover")} className="flex items-center gap-3 text-left">
