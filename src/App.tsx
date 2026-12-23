@@ -6,7 +6,7 @@ import ChristmasTheme from "./themes/christmas/ChristmasTheme";
 import {
   ArrowRight, BookOpen, GraduationCap, Search, Bookmark, Moon, Sun,
   ChartNoAxesCombined, ShieldCheck, Clock3, CheckCircle2, Circle,
-  Play, Plus, Library, Target, ExternalLink, Filter, X
+  Play, Plus, Library, Target, ExternalLink, Filter, X, Info
 } from "lucide-react";
 
 type Course = {
@@ -1121,6 +1121,9 @@ function App() {
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
   const [cloudReady, setCloudReady] = useState(false);
+  const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [toast, setToast] = useState("");
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? "dark" : "light";
     localStorage.setItem("mcp-theme", darkMode ? "dark" : "light");
@@ -1414,13 +1417,13 @@ function App() {
                 </div>
               </div>
 
-              <div className="mb-4 flex justify-between text-[11px] text-[#818995]">
+              <div className="mb-5 flex items-center justify-end gap-1 rounded-lg border border-[#DCDAD3] bg-white p-1"><button onClick={() => setViewMode("grid")} className={`px-4 py-2 text-xs ${viewMode === "grid" ? "bg-[#244D83] text-white" : "text-[#77808C]"}`}>Grid</button><button onClick={() => setViewMode("list")} className={`px-4 py-2 text-xs ${viewMode === "list" ? "bg-[#244D83] text-white" : "text-[#77808C]"}`}>List</button></div><div className="mb-4 flex justify-between text-[11px] text-[#818995]">
                 <span>{filteredCourses.length} courses found</span>
                 <span>Official-source listings</span>
               </div>
 
               {filteredCourses.length ? (
-                <div className="grid gap-4 lg:grid-cols-2">
+                <div className={viewMode === "grid" ? "grid gap-4 lg:grid-cols-2" : "flex flex-col gap-4"}>
                   {filteredCourses.map(course => {
                     const record = getRecord(course.id);
                     const isSaved = saved.includes(course.id);
@@ -1455,6 +1458,8 @@ function App() {
                           <a href={course.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[11px] font-bold text-[#244D83] hover:underline">
                             Official course <ExternalLink size={13}/>
                           </a>
+                          <button onClick={() => setSelectedCourse(course)} className="border border-[#DCDAD3] px-4 py-3 text-[11px] font-semibold text-[#315D91] hover:bg-[#E8EDF3]">Details <Info size={13} className="ml-1 inline"/></button>
+                          <button onClick={() => { setSelectedCourse(course); setToast("Course details opened"); }} className="border border-[#DCDAD3] px-4 py-3 text-[11px] font-semibold text-[#315D91]">Details <Info size={13} className="ml-1 inline"/></button>
                           <button onClick={() => startCourse(course.id)} className="bg-[#244D83] px-5 py-3 text-[11px] font-semibold text-white transition hover:bg-[#18385F]">
                             {record.status === "completed" ? "View progress" : record.status === "in-progress" ? "Continue tracking" : "Start learning"} <ArrowRight size={13} className="ml-2 inline"/>
                           </button>
@@ -1694,6 +1699,7 @@ function App() {
           </div>
         </div>
       </section>
+      {selectedCourse && (<div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 sm:items-center sm:p-6" onClick={() => setSelectedCourse(null)}><section className="w-full max-w-xl rounded-t-2xl bg-white p-6 text-[#17243A] shadow-2xl sm:rounded-2xl" onClick={event => event.stopPropagation()}><div className="mb-5 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-widest text-[#315D91]">Course details</span><button onClick={() => setSelectedCourse(null)} className="p-2" aria-label="Close details"><X size={20}/></button></div><p className="text-xs text-[#77808C]">{selectedCourse.provider}</p><h2 className="mt-2 text-2xl font-semibold">{selectedCourse.title}</h2><p className="mt-4 text-sm leading-6 text-[#77808C]">{selectedCourse.description}</p><div className="mt-5 grid grid-cols-2 gap-4 border-y border-[#EEECE6] py-4 text-sm"><div>Level: <strong>{selectedCourse.level}</strong></div><div>Cost: <strong>{selectedCourse.cost}</strong></div><div>Credits: <strong>{selectedCourse.ects ?? "Not listed"}{selectedCourse.ects !== null ? " ECTS" : ""}</strong></div><div>Hours: <strong>{selectedCourse.hours ?? "Not specified"}</strong></div></div><a href={selectedCourse.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 bg-[#244D83] px-5 py-3 text-xs font-semibold text-white">Open official course <ExternalLink size={14}/></a></section></div>)}{toast && <div className="fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 rounded-lg bg-[#17243A] px-5 py-3 text-sm text-white shadow-xl"><span>{toast}</span><button onClick={() => setToast("")} className="ml-4 underline">Dismiss</button></div>}
       <footer className="mt-20 border-t border-[#E7E5DE]">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 px-6 py-8 text-[10px] text-[#818995] md:flex-row md:px-12">
           <span className="font-bold text-[#1D3049]">mega course path.</span>
