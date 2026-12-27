@@ -254,3 +254,39 @@ footer { border-color:var(--line)!important; background:rgba(255,255,255,.48); }
 [data-theme="dark"] strong {
   color: #e5edf7;
 }
+/* Dark mode: remaining interface elements */
+[data-theme="dark"] main,
+[data-theme="dark"] #faq {
+  color: #e5edf7;
+}
+[data-theme="dark"] [class*="bg-[#244D83]"],
+[data-theme="dark"] [class*="bg-[#38699F]"] {
+  color: #fff !important;
+}
+[data-theme="dark"] [class*="bg-[#E9E7E0]"],
+[data-theme="dark"] [class*="bg-[#E3E1D9]"] {
+  background-color: #344357 !important;
+}
+[data-theme="dark"] [class*="border-[#DCDAD3]"],
+[data-theme="dark"] [class*="border-[#E1DFD7]"],
+[data-theme="dark"] [class*="border-[#E4E2DA]"],
+[data-theme="dark"] [class*="border-[#E9E7E0]"],
+[data-theme="dark"] [class*="border-[#EEECE6]"] {
+  border-color: #344357 !important;
+}
+[data-theme="dark"] [class*="text-[#244D83]"],
+[data-theme="dark"] [class*="text-[#315D91]"],
+[data-theme="dark"] [class*="text-[#315E9F]"],
+[data-theme="dark"] [class*="text-[#37699F]"],
+[data-theme="dark"] [class*="text-[#38699F]"] {
+  color: #91c4fa !important;
+}
+[data-theme="dark"] #faq details {
+  border-color: #344357;
+}
+[data-theme="dark"] #faq details summary {
+  color: #e5edf7 !important;
+}
+[data-theme="dark"] [class*="bg-[#F7F6F2]"] {
+  background-color: #172436 !important;
+}
