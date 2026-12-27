@@ -1107,7 +1107,7 @@ const emptyRecord: LearningRecord = {
 
 function App() {
   const [page, setPage] = useState<"discover" | "learning">("discover");
-  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("mcp-theme") === "dark");
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("mcp-theme") === "dark");`r`n  const [christmasMode, setChristmasMode] = useState(() => localStorage.getItem("mcp-christmas") === "true");
   const [search, setSearch] = useState("");
   const [subject, setSubject] = useState("All subjects");
   const [saved, setSaved] = useState<string[]>([]);
@@ -1127,7 +1127,7 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? "dark" : "light";
     localStorage.setItem("mcp-theme", darkMode ? "dark" : "light");
-  }, [darkMode]);
+  }, [darkMode]);`r`n`r`n  useEffect(() => {`r`n    localStorage.setItem("mcp-christmas", String(christmasMode));`r`n  }, [christmasMode]);
 
   useEffect(() => {
     try {
@@ -1302,9 +1302,9 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[#F7F6F2] text-[#182438]">
-      <ChristmasTheme />
+      {christmasMode && <ChristmasTheme />}
       <header className="sticky top-0 z-40 border-b border-[#E7E5DE] bg-[#F7F6F2]/95 backdrop-blur">
-        <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4 md:px-12">
+        <nav className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 md:flex-nowrap md:px-12 md:py-4">
           <button onClick={() => setPage("discover")} className="flex items-center gap-3 text-left">
             <span className="flex h-10 w-10 items-center justify-center bg-[#244D83] text-white">
               <GraduationCap size={23}/>
@@ -1315,7 +1315,7 @@ function App() {
             </span>
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
             <button onClick={() => setPage("discover")} className={`px-4 py-3 text-[12px] font-semibold transition ${page === "discover" ? "bg-[#E8EDF3] text-[#244D83]" : "text-[#77808C] hover:text-[#244D83]"}`}>
               <Library size={15} className="mr-2 inline"/> Discover
             </button>
@@ -1355,7 +1355,7 @@ function App() {
         </div>
       )}
 
-      <main className="mx-auto max-w-[1440px] px-6 py-12 md:px-12 md:py-16">
+      <main className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 md:px-12 md:py-16">
         {page === "discover" ? (
           <>
             <section className="mb-14 grid gap-10 border-b border-[#E4E2DA] pb-14 md:grid-cols-[1.3fr_.7fr] md:items-end">
@@ -1363,7 +1363,7 @@ function App() {
                 <div className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.23em] text-[#38699F]">
                   <span className="h-px w-8 bg-[#38699F]"/> Your education, organised
                 </div>
-                <h1 className="max-w-3xl text-5xl font-semibold leading-[1.02] tracking-[-.06em] md:text-7xl">
+                <h1 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-.06em] sm:text-5xl md:text-7xl">
                   Find knowledge.<br/><span className="text-[#37699F]">Build your future.</span>
                 </h1>
                 <p className="mt-7 max-w-xl text-[14px] leading-7 text-[#727C89]">
@@ -1417,7 +1417,7 @@ function App() {
                 </div>
               </div>
 
-              <div className="mb-5 flex items-center justify-end gap-1 rounded-lg border border-[#DCDAD3] bg-white p-1"><button onClick={() => setViewMode("grid")} className={`px-4 py-2 text-xs ${viewMode === "grid" ? "bg-[#244D83] text-white" : "text-[#77808C]"}`}>Grid</button><button onClick={() => setViewMode("list")} className={`px-4 py-2 text-xs ${viewMode === "list" ? "bg-[#244D83] text-white" : "text-[#77808C]"}`}>List</button></div><div className="mb-4 flex justify-between text-[11px] text-[#818995]">
+              <div className="mb-5 ml-auto flex w-fit items-center justify-end gap-1 rounded-lg border border-[#DCDAD3] bg-white p-1"><button onClick={() => setViewMode("grid")} className={`px-4 py-2 text-xs ${viewMode === "grid" ? "bg-[#244D83] text-white" : "text-[#77808C]"}`}>Grid</button><button onClick={() => setViewMode("list")} className={`px-4 py-2 text-xs ${viewMode === "list" ? "bg-[#244D83] text-white" : "text-[#77808C]"}`}>List</button></div><div className="mb-4 flex justify-between text-[11px] text-[#818995]">
                 <span>{filteredCourses.length} courses found</span>
                 <span>Official-source listings</span>
               </div>
@@ -1428,7 +1428,7 @@ function App() {
                     const record = getRecord(course.id);
                     const isSaved = saved.includes(course.id);
                     return (
-                      <article key={course.id} className="group flex flex-col border border-[#E2E0D8] border-l-2 border-l-[#D6DFE9] bg-white p-6 transition-colors hover:border-l-[#244D83] hover:bg-[#FCFCFA] md:p-7">
+                      <article key={course.id} className="group flex flex-col border border-[#E2E0D8] border-l-2 border-l-[#D6DFE9] bg-white p-4 sm:p-6 transition-colors hover:border-l-[#244D83] hover:bg-[#FCFCFA] md:p-7">
                         <div className="flex items-start justify-between gap-4">
                           <span className="bg-[#E8EDF3] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#315D91]">{course.subject}</span>
                           <button onClick={() => toggleSaved(course.id)} aria-label="Save course" className={`p-2 ${isSaved ? "text-[#244D83]" : "text-[#A1A7AF] hover:text-[#244D83]"}`}>
@@ -1436,7 +1436,7 @@ function App() {
                           </button>
                         </div>
                         <div className="mt-6 text-[11px] font-semibold text-[#77808C]">{course.provider}</div>
-                        <h3 className="mt-2 text-[22px] font-semibold leading-tight tracking-[-.035em]">{course.title}</h3>
+                        <h3 className="mt-2 text-xl sm:text-[22px] font-semibold leading-tight tracking-[-.035em]">{course.title}</h3>
                         <p className="mt-4 min-h-[60px] text-[12px] leading-6 text-[#77808C]">{course.description}</p>
                         <div className="mt-6 grid grid-cols-2 gap-3 border-y border-[#EEECE6] py-4 text-[11px]">
                           <div><span className="block text-[#9299A2]">Level</span><strong className="mt-1 block">{course.level}</strong></div>
@@ -1454,11 +1454,10 @@ function App() {
                             <div className="h-1.5 bg-[#E9E7E0]"><div className="h-1.5 bg-[#37699F]" style={{width: `${record.progress}%`}}/></div>
                           </div>
                         ) : null}
-                        <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+                        <div className="mt-auto flex flex-col items-stretch gap-3 pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                           <a href={course.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[11px] font-bold text-[#244D83] hover:underline">
                             Official course <ExternalLink size={13}/>
                           </a>
-                          <button onClick={() => setSelectedCourse(course)} className="border border-[#DCDAD3] px-4 py-3 text-[11px] font-semibold text-[#315D91] hover:bg-[#E8EDF3]">Details <Info size={13} className="ml-1 inline"/></button>
                           <button onClick={() => { setSelectedCourse(course); setToast("Course details opened"); }} className="border border-[#DCDAD3] px-4 py-3 text-[11px] font-semibold text-[#315D91]">Details <Info size={13} className="ml-1 inline"/></button>
                           <button onClick={() => startCourse(course.id)} className="bg-[#244D83] px-5 py-3 text-[11px] font-semibold text-white transition hover:bg-[#18385F]">
                             {record.status === "completed" ? "View progress" : record.status === "in-progress" ? "Continue tracking" : "Start learning"} <ArrowRight size={13} className="ml-2 inline"/>
@@ -1481,7 +1480,7 @@ function App() {
           <>
             <section className="mb-12">
               <div className="mb-4 text-[10px] font-bold uppercase tracking-[.23em] text-[#38699F]">Your personal workspace</div>
-              <h1 className="text-5xl font-semibold tracking-[-.06em] md:text-6xl">My Learning.</h1>
+              <h1 className="text-4xl font-semibold tracking-[-.06em] sm:text-5xl md:text-6xl">My Learning.</h1>
               <p className="mt-4 text-[13px] text-[#77808C]">Your progress, your pace. Every step counts.</p>
             </section>
 
@@ -1493,7 +1492,7 @@ function App() {
                 { label: "Verified ECTS", value: totalEcts, icon: GraduationCap }
               ].map(item => {
                 const Icon = item.icon;
-                return <div key={item.label} className="bg-white p-6 md:p-8">
+                return <div key={item.label} className="bg-white p-4 sm:p-6 md:p-8">
                   <Icon size={19} className="text-[#37699F]"/>
                   <div className="mt-5 text-3xl font-semibold tracking-tight">{item.value}</div>
                   <div className="mt-1 text-[11px] text-[#818995]">{item.label}</div>
@@ -1501,15 +1500,15 @@ function App() {
               })}
             </section>
 
-            <section className="mb-12 border border-[#E2E0D8] bg-white p-6 md:p-8">
-              <div className="flex items-center justify-between gap-4">
+            <section className="mb-12 border border-[#E2E0D8] bg-white p-4 sm:p-6 md:p-8">
+              <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="text-[10px] font-bold uppercase tracking-[.18em] text-[#38699F]">Overall progress</div>
                   <h2 className="mt-2 text-xl font-semibold">Your learning momentum</h2>
                 </div>
                 <Target size={25} className="text-[#37699F]"/>
               </div>
-              <div className="mt-7 flex items-end justify-between">
+              <div className="mt-7 flex flex-col items-start gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <span className="text-4xl font-semibold tracking-tight">{averageProgress}%</span>
                 <span className="text-[11px] text-[#818995]">{learningCourses.length} courses in your workspace</span>
               </div>
@@ -1517,7 +1516,7 @@ function App() {
             </section>
 
             <section>
-              <div className="mb-6 flex items-center justify-between">
+              <div className="mb-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="text-[10px] font-bold uppercase tracking-[.18em] text-[#38699F]">Your courses</div>
                   <h2 className="mt-2 text-2xl font-semibold tracking-tight">Learning workspace</h2>
@@ -1529,7 +1528,7 @@ function App() {
                 <div className="space-y-4">
                   {learningCourses.map(course => {
                     const record = getRecord(course.id);
-                    return <article key={course.id} className="border border-[#E2E0D8] bg-white p-6 md:p-7">
+                    return <article key={course.id} className="border border-[#E2E0D8] bg-white p-4 sm:p-6 md:p-7">
                       <div className="flex flex-col justify-between gap-5 md:flex-row md:items-start">
                         <div className="max-w-2xl">
                           <div className="text-[10px] font-semibold text-[#77808C]">{course.provider} В· {course.subject}</div>
@@ -1542,7 +1541,7 @@ function App() {
                         <select value={record.status} onChange={e => {
                           const status = e.target.value as LearningRecord["status"];
                           updateRecord(course.id, { status, progress: status === "completed" ? 100 : record.progress });
-                        }} className="border border-[#DCDAD3] bg-[#F7F6F2] px-3 py-2 text-[11px]">
+                        }} className="w-full border border-[#DCDAD3] bg-[#F7F6F2] px-3 py-2 text-[11px] md:w-auto">
                           <option value="planned">Planned</option>
                           <option value="in-progress">In progress</option>
                           <option value="completed">Completed</option>
@@ -1699,7 +1698,7 @@ function App() {
           </div>
         </div>
       </section>
-      {selectedCourse && (<div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 sm:items-center sm:p-6" onClick={() => setSelectedCourse(null)}><section className="w-full max-w-xl rounded-t-2xl bg-white p-6 text-[#17243A] shadow-2xl sm:rounded-2xl" onClick={event => event.stopPropagation()}><div className="mb-5 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-widest text-[#315D91]">Course details</span><button onClick={() => setSelectedCourse(null)} className="p-2" aria-label="Close details"><X size={20}/></button></div><p className="text-xs text-[#77808C]">{selectedCourse.provider}</p><h2 className="mt-2 text-2xl font-semibold">{selectedCourse.title}</h2><p className="mt-4 text-sm leading-6 text-[#77808C]">{selectedCourse.description}</p><div className="mt-5 grid grid-cols-2 gap-4 border-y border-[#EEECE6] py-4 text-sm"><div>Level: <strong>{selectedCourse.level}</strong></div><div>Cost: <strong>{selectedCourse.cost}</strong></div><div>Credits: <strong>{selectedCourse.ects ?? "Not listed"}{selectedCourse.ects !== null ? " ECTS" : ""}</strong></div><div>Hours: <strong>{selectedCourse.hours ?? "Not specified"}</strong></div></div><a href={selectedCourse.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 bg-[#244D83] px-5 py-3 text-xs font-semibold text-white">Open official course <ExternalLink size={14}/></a></section></div>)}{toast && <div className="fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 rounded-lg bg-[#17243A] px-5 py-3 text-sm text-white shadow-xl"><span>{toast}</span><button onClick={() => setToast("")} className="ml-4 underline">Dismiss</button></div>}
+      {selectedCourse && (<div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 sm:items-center sm:p-6" onClick={() => setSelectedCourse(null)}><section className="max-h-[85dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-2xl bg-white p-5 pb-8 text-[#17243A] shadow-2xl sm:rounded-2xl sm:p-6" onClick={event => event.stopPropagation()}><div className="mb-5 flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-widest text-[#315D91]">Course details</span><button onClick={() => setSelectedCourse(null)} className="p-2" aria-label="Close details"><X size={20}/></button></div><p className="text-xs text-[#77808C]">{selectedCourse.provider}</p><h2 className="mt-2 text-2xl font-semibold">{selectedCourse.title}</h2><p className="mt-4 text-sm leading-6 text-[#77808C]">{selectedCourse.description}</p><div className="mt-5 grid grid-cols-2 gap-4 border-y border-[#EEECE6] py-4 text-sm"><div>Level: <strong>{selectedCourse.level}</strong></div><div>Cost: <strong>{selectedCourse.cost}</strong></div><div>Credits: <strong>{selectedCourse.ects ?? "Not listed"}{selectedCourse.ects !== null ? " ECTS" : ""}</strong></div><div>Hours: <strong>{selectedCourse.hours ?? "Not specified"}</strong></div></div><a href={selectedCourse.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 bg-[#244D83] px-5 py-3 text-xs font-semibold text-white">Open official course <ExternalLink size={14}/></a></section></div>)}{toast && <div className="fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 rounded-lg bg-[#17243A] px-5 py-3 text-sm text-white shadow-xl"><span>{toast}</span><button onClick={() => setToast("")} className="ml-4 underline">Dismiss</button></div>}
       <footer className="mt-20 border-t border-[#E7E5DE]">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 px-6 py-8 text-[10px] text-[#818995] md:flex-row md:px-12">
           <span className="font-bold text-[#1D3049]">mega course path.</span>
