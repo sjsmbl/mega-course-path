@@ -1107,7 +1107,8 @@ const emptyRecord: LearningRecord = {
 
 function App() {
   const [page, setPage] = useState<"discover" | "learning">("discover");
-  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("mcp-theme") === "dark");`r`n  const [christmasMode, setChristmasMode] = useState(() => localStorage.getItem("mcp-christmas") === "true");
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("mcp-theme") === "dark");
+  const [christmasMode, setChristmasMode] = useState(() => localStorage.getItem("mcp-christmas") === "true");
   const [search, setSearch] = useState("");
   const [subject, setSubject] = useState("All subjects");
   const [saved, setSaved] = useState<string[]>([]);
@@ -1127,7 +1128,11 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? "dark" : "light";
     localStorage.setItem("mcp-theme", darkMode ? "dark" : "light");
-  }, [darkMode]);`r`n`r`n  useEffect(() => {`r`n    localStorage.setItem("mcp-christmas", String(christmasMode));`r`n  }, [christmasMode]);
+  }, [darkMode]);
+
+  useEffect(() => {
+    localStorage.setItem("mcp-christmas", String(christmasMode));
+  }, [christmasMode]);
 
   useEffect(() => {
     try {
